@@ -1,0 +1,120 @@
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: sans-serif;
+  background-color: #1d6fa5;
+}
+
+.top h1 {
+  margin: 0 0 12px;
+  color: white;
+}
+
+/* 通信エラー（赤い文字） */
+.error {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: white;
+  color: #c9372c;
+  font-weight: bold;
+}
+.error[hidden] { display: none; }
+
+/* 狭い幅では列が下の段に折り返す */
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.column {
+  width: 280px;
+  min-height: 200px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: #ebecf0;
+}
+
+.column h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.task-list {
+  min-height: 24px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 10px;
+  border-radius: 6px;
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  overflow-wrap: anywhere;
+  cursor: grab;
+}
+
+.card.editing { cursor: default; }
+.card.dragging { opacity: 0.4; }
+
+.card-body { flex: 1; min-width: 0; }
+
+.due {
+  display: block;
+  margin-top: 4px;
+  color: #6b778c;
+}
+
+/* 期限切れ（「完了」列は除く） */
+.column:not(:last-child) .card.overdue .due {
+  color: #c9372c;
+  font-weight: bold;
+}
+
+.edit-button, .delete-button {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: #6b778c;
+  cursor: pointer;
+}
+.edit-button { font-size: 12px; }
+.delete-button { font-size: 18px; line-height: 1; }
+.edit-button:hover { color: #1d6fa5; }
+.delete-button:hover { color: #c9372c; }
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.add-form input[type="text"] { padding: 8px; }
+.add-form label { font-size: 14px; }
+
+.edit-form {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.edit-form input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px;
+}
+
+.mock-tools {
+  margin-top: 24px;
+  color: white;
+  font-size: 13px;
+}
