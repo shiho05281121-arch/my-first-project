@@ -17,10 +17,22 @@
     <!-- 1列目 -->
     <section class="column">
       <h2>やること</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
       <ul class="task-list"></ul>
       <form class="add-form">
         <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
         <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
         <button type="submit">追加</button>
       </form>
     </section>
@@ -28,10 +40,22 @@
     <!-- 2列目 -->
     <section class="column">
       <h2>作業中</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
       <ul class="task-list"></ul>
       <form class="add-form">
         <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
         <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
         <button type="submit">追加</button>
       </form>
     </section>
@@ -39,10 +63,22 @@
     <!-- 3列目 -->
     <section class="column">
       <h2>完了</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
       <ul class="task-list"></ul>
       <form class="add-form">
         <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
         <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
         <button type="submit">追加</button>
       </form>
     </section>

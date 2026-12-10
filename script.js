@@ -7,12 +7,34 @@ const lists = document.querySelectorAll('.task-list');
 // いまマウスでつかんでいるカード
 let draggedCard = null;
 
+// 優先度の表示名と、並び替えるときの順番（小さいほど上）
+const PRIORITIES = {
+  high: { label: '高', rank: 0 },
+  medium: { label: '中', rank: 1 },
+  low: { label: '低', rank: 2 },
+};
+const DEFAULT_PRIORITY = 'medium';
+
+// 優先度を選ぶ欄を作る（編集用）
+function createPrioritySelect(value) {
+  const select = document.createElement('select');
+  Object.entries(PRIORITIES).forEach(([key, { label }]) => {
+    const option = document.createElement('option');
+    option.value = key;
+    option.textContent = label;
+    option.selected = key === value;
+    select.appendChild(option);
+  });
+  return select;
+}
+
 // 今の画面の内容をブラウザに保存する
 function saveTasks() {
   const data = Array.from(lists, (list) =>
     Array.from(list.querySelectorAll('.card'), (card) => ({
       text: card.dataset.text,
       due: card.dataset.due,
+      priority: card.dataset.priority,
     }))
   );
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -40,6 +62,14 @@ function createButton(text, className, onClick) {
 function showCard(card) {
   const body = document.createElement('div');
   body.className = 'card-body';
+
+  // 優先度の目印（高・中・低）
+  const priority = card.dataset.priority;
+  const badge = document.createElement('span');
+  badge.className = `priority priority-${priority}`;
+  badge.textContent = PRIORITIES[priority].label;
+  badge.title = `優先度: ${PRIORITIES[priority].label}`;
+  body.appendChild(badge);
 
   const label = document.createElement('span');
   label.textContent = card.dataset.text;
@@ -84,6 +114,9 @@ function editCard(card) {
   dueInput.value = card.dataset.due;
   dueInput.setAttribute('aria-label', '期限');
 
+  const prioritySelect = createPrioritySelect(card.dataset.priority);
+  prioritySelect.setAttribute('aria-label', '優先度');
+
   const saveButton = document.createElement('button');
   saveButton.type = 'submit';
   saveButton.textContent = '保存';
@@ -97,22 +130,25 @@ function editCard(card) {
 
     card.dataset.text = text;
     card.dataset.due = dueInput.value;
+    card.dataset.priority = prioritySelect.value;
     showCard(card);
     saveTasks();
   });
 
-  form.append(textInput, dueInput, saveButton, cancelButton);
+  form.append(textInput, dueInput, prioritySelect, saveButton, cancelButton);
   card.draggable = false; // 編集中は動かさない（文字を選択できるようにする）
   card.replaceChildren(form);
   textInput.focus();
 }
 
 // カードを1枚作る
-function createCard(text, due) {
+function createCard(text, due, priority) {
   const card = document.createElement('li');
   card.className = 'card';
   card.dataset.text = text;
   card.dataset.due = due;
+  // 優先度がない（優先度を追加する前に保存した）タスクは「中」にする
+  card.dataset.priority = PRIORITIES[priority] ? priority : DEFAULT_PRIORITY;
 
   // つかんだとき
   card.addEventListener('dragstart', (event) => {
@@ -136,6 +172,7 @@ document.querySelectorAll('.column').forEach((column) => {
   const form = column.querySelector('.add-form');
   const input = form.querySelector('input[type="text"]');
   const dueInput = form.querySelector('input[type="date"]');
+  const prioritySelect = form.querySelector('select');
   const list = column.querySelector('.task-list');
 
   // 「追加」ボタンを押すか、Enterキーを押したとき
@@ -145,7 +182,7 @@ document.querySelectorAll('.column').forEach((column) => {
     const text = input.value.trim();
     if (text === '') return; // 空っぽなら何もしない
 
-    list.appendChild(createCard(text, dueInput.value));
+    list.appendChild(createCard(text, dueInput.value, prioritySelect.value));
     saveTasks();
 
     form.reset(); // 入力欄を空に戻す
@@ -179,7 +216,43 @@ const savedData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 savedData.forEach((tasks, index) => {
   tasks.forEach((task) => {
     // 期限を追加する前に保存したタスクは、文字だけになっている
-    const { text, due } = typeof task === 'string' ? { text: task, due: '' } : task;
-    lists[index].appendChild(createCard(text, due));
+    const { text, due, priority } = typeof task === 'string' ? { text: task, due: '' } : task;
+    lists[index].appendChild(createCard(text, due || '', priority));
+  });
+});
+
+// 並び替えの比べ方
+// 優先度：高 → 中 → 低
+function compareByPriority(a, b) {
+  return PRIORITIES[a.dataset.priority].rank - PRIORITIES[b.dataset.priority].rank;
+}
+
+// 期限：早い日付が上。期限がないものは一番下
+function compareByDue(a, b) {
+  const dueA = a.dataset.due;
+  const dueB = b.dataset.due;
+  if (dueA === dueB) return 0;
+  if (dueA === '') return 1;
+  if (dueB === '') return -1;
+  return dueA < dueB ? -1 : 1;
+}
+
+// 1つの列の中で並び替えて、その順番を保存する
+// （1つ目の比べ方で同じなら2つ目で比べる。それでも同じなら今の順番のまま）
+function sortList(list, first, second) {
+  const cards = Array.from(list.querySelectorAll('.card'));
+  cards.sort((a, b) => first(a, b) || second(a, b));
+  cards.forEach((card) => list.appendChild(card));
+  saveTasks();
+}
+
+// 各列の「優先度順」「期限順」ボタンは、その列の中だけを並び替える
+document.querySelectorAll('.column').forEach((column) => {
+  const list = column.querySelector('.task-list');
+  column.querySelector('.sort-priority').addEventListener('click', () => {
+    sortList(list, compareByPriority, compareByDue);
+  });
+  column.querySelector('.sort-due').addEventListener('click', () => {
+    sortList(list, compareByDue, compareByPriority);
   });
 });

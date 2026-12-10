@@ -162,3 +162,57 @@ h1 {
 .error-message[hidden] {
   display: none;
 }
+
+/* 各列の上部にある並び替えボタン */
+.sort-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.sort-buttons button {
+  padding: 3px 10px;
+  border: 1px solid #c1c7d0;
+  border-radius: 4px;
+  background-color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sort-buttons button:hover {
+  background-color: #dfe1e6;
+}
+
+/* 追加欄の「期限」「優先度」 */
+.add-form label {
+  font-size: 14px;
+}
+
+/* 優先度の目印（高・中・低） */
+.priority {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  vertical-align: 1px;
+}
+
+.priority-high {
+  background-color: #c9372c;
+}
+
+.priority-medium {
+  background-color: #d97706;
+}
+
+.priority-low {
+  background-color: #6b778c;
+}
+
+/* 編集中の優先度の選択 */
+.edit-form select {
+  padding: 4px;
+}
