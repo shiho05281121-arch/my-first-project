@@ -7,6 +7,13 @@
 - Git
 - GitHub
 
+## 要件定義書のHTML版
+Docs/ の要件定義書と関連文書を1ページにまとめた `Docs/要件定義書.html` は、次のコマンドで作り直せます（Node.jsが必要）。Markdownを直したら実行してください。
+
+```
+node tools/build-requirements-html.js
+```
+
 ## 作者
 近藤 志保
 
