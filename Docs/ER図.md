@@ -15,6 +15,7 @@ erDiagram
         int id PK "タスクを区別する番号（自動で付ける）"
         string text "内容（必須）"
         date due "期限（任意）"
+        string priority "優先度（高・中・低。初期値は中）"
         string column_name FK "属する列"
         int position "列の中での順番"
     }

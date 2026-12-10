@@ -102,9 +102,16 @@ function convert(md, docId) {
     }
 
     if (/^\d+\. /.test(line)) {
+      // 番号付きの手順。字下げした「- 」の行は、直前の手順の中の箇条書きにする
       const items = [];
-      while (i < lines.length && /^\d+\. /.test(lines[i])) items.push(lines[i++].replace(/^\d+\. /, ''));
-      out.push('<ol>' + items.map((t) => `<li>${inline(t)}</li>`).join('') + '</ol>');
+      while (i < lines.length && (/^\d+\. /.test(lines[i]) || (items.length && /^\s+- /.test(lines[i])))) {
+        const current = lines[i++];
+        if (/^\d+\. /.test(current)) items.push({ text: current.replace(/^\d+\. /, ''), subs: [] });
+        else items[items.length - 1].subs.push(current.replace(/^\s+- /, ''));
+      }
+      out.push('<ol>' + items.map(({ text, subs }) => `<li>${inline(text)}` +
+        (subs.length ? '<ul>' + subs.map((s) => `<li>${inline(s)}</li>`).join('') + '</ul>' : '') +
+        '</li>').join('') + '</ol>');
       continue;
     }
 
