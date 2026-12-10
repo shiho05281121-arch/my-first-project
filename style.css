@@ -146,3 +146,19 @@ h1 {
   box-sizing: border-box;
   padding: 6px;
 }
+
+/* 通信エラーのメッセージ（赤い文字） */
+.error-message {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background-color: white;
+  color: #c9372c;
+  font-weight: bold;
+}
+
+/* hidden のときは表示しない（上の display 指定に負けないようにする） */
+.error-message[hidden] {
+  display: none;
+}
