@@ -16,34 +16,35 @@
 
 ### 必要なもの
 - JDK 21（Eclipse Temurin）
-- PostgreSQL 17
+- Docker Desktop（データベースのPostgreSQL 17をDockerで動かす）
 - Gradleは入れなくてよい（`gradlew.bat` が自動で用意する）
 
-### データベースの準備（最初の1回だけ）
-psqlで、postgresユーザーとして次を実行します。パスワードは自分で決めます。
+### 準備（最初の1回だけ）
+リポジトリの一番上のフォルダにある `.env.example` をコピーして `.env` という名前で保存し、`DB_PASSWORD=` の後ろを自分で決めたパスワード（半角英数字）に書き換えます。
 
-```sql
-CREATE USER taskboard WITH PASSWORD '自分で決めたパスワード';
-CREATE DATABASE taskboard OWNER taskboard;
-```
+`.env` は、Docker（`compose.yaml`）とバックエンドの両方が読みます。Gitには入れないので、パスワードがGitHubに送られることはありません。
 
 ### 起動
-PowerShellで次を実行します。パスワードはファイルに書かず、環境変数で渡します。
+Docker Desktopを起動しておき、PowerShellで次を実行します。
 
 ```
+docker compose up -d
 cd backend
-$env:DB_USERNAME = "taskboard"
-$env:DB_PASSWORD = "自分で決めたパスワード"
 .\gradlew.bat bootRun
 ```
 
+- `docker compose up -d`：データベースを起動します（リポジトリの一番上のフォルダで実行）。
+- `.\gradlew.bat bootRun`：バックエンドを起動します。起動するときに、Flywayが `backend/src/main/resources/db/migration/` のSQLを使ってテーブルを作ります。
+
 ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。まだAPIを作っていないので、ブラウザで http://localhost:8080 を開くとエラーページ（404）が出ますが、正常です。
+
+データベースを止めるときは、一番上のフォルダで `docker compose down` を実行します。保存したデータは消えずに残ります。
 
 ### テスト
 ```
 .\gradlew.bat test
 ```
-テストではサーバーを起動するので、データベースが必要です。上の環境変数を設定してから実行します。
+テストではサーバーを起動するので、先にデータベースを起動しておきます。
 
 ### うまく動かないとき
 - `PKIX path building failed` と出る：ウイルス対策ソフト（Nortonなど）が通信を検査しているため、Javaが証明書を信用できていません。`C:\Users\（ユーザー名）\.gradle\gradle.properties` に `systemProp.javax.net.ssl.trustStoreType=Windows-ROOT` と書くと、Windowsの証明書を使うようになります。
