@@ -3,15 +3,15 @@
 //
 // 使い方（リポジトリの一番上のフォルダで実行）:
 //   node tools/build-requirements-html.js
-// 出力先: Docs/要件定義書.html
+// 出力先: Docs/requirements.html
 // Markdownを直したら、もう一度実行してHTMLを作り直す。
 const fs = require('fs');
 const path = require('path');
 
 const docsDir = process.argv[2] || path.join(__dirname, '..', 'Docs');
-const outFile = process.argv[3] || path.join(docsDir, '要件定義書.html');
+const outFile = process.argv[3] || path.join(docsDir, 'requirements.html');
 
-const order = ['要件定義書', '機能一覧', 'ユースケース', '画面仕様書', '非機能要件', 'ER図', 'データベース設計', '技術スタック'];
+const order = ['requirements', 'feature-list', 'use-cases', 'screen-spec', 'non-functional-requirements', 'er-diagram', 'database-design', 'tech-stack'];
 const idOf = Object.fromEntries(order.map((n, i) => [n, `doc${i + 1}`]));
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

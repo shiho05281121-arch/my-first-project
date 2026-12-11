@@ -1,6 +1,6 @@
 # 技術スタック
 
-> [要件定義書](要件定義書.md)の一部です。非機能面の条件は[非機能要件](非機能要件.md)を参照。
+> [要件定義書](requirements.md)の一部です。非機能面の条件は[非機能要件](non-functional-requirements.md)を参照。
 
 画面はReact、バックエンドはJavaとSpring Boot、データベースはPostgreSQLを使います（スクールの指定）。そのほかの道具は、この3つに合わせて選びました。
 

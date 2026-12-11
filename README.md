@@ -9,7 +9,7 @@
 - データベース：PostgreSQL
 - Git、GitHub
 
-詳しくは [技術スタック](Docs/技術スタック.md) を参照してください。
+詳しくは [技術スタック](Docs/tech-stack.md) を参照してください。
 
 ## バックエンドの起動方法
 `backend/` フォルダにあります。
@@ -49,7 +49,7 @@ $env:DB_PASSWORD = "自分で決めたパスワード"
 - `PKIX path building failed` と出る：ウイルス対策ソフト（Nortonなど）が通信を検査しているため、Javaが証明書を信用できていません。`C:\Users\（ユーザー名）\.gradle\gradle.properties` に `systemProp.javax.net.ssl.trustStoreType=Windows-ROOT` と書くと、Windowsの証明書を使うようになります。
 
 ## 要件定義書のHTML版
-Docs/ の要件定義書と関連文書を1ページにまとめた `Docs/要件定義書.html` は、次のコマンドで作り直せます（Node.jsが必要）。Markdownを直したら実行してください。
+Docs/ の要件定義書と関連文書を1ページにまとめた `Docs/requirements.html` は、次のコマンドで作り直せます（Node.jsが必要）。Markdownを直したら実行してください。
 
 ```
 node tools/build-requirements-html.js
