@@ -36,7 +36,25 @@ cd backend
 - `docker compose up -d`：データベースを起動します（リポジトリの一番上のフォルダで実行）。
 - `.\gradlew.bat bootRun`：バックエンドを起動します。起動するときに、Flywayが `backend/src/main/resources/db/migration/` のSQLを使ってテーブルを作ります。
 
-ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。まだAPIを作っていないので、ブラウザで http://localhost:8080 を開くとエラーページ（404）が出ますが、正常です。
+ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。画面はまだつないでいないので、ブラウザで http://localhost:8080 を開くとエラーページ（404）が出ますが、正常です。
+
+### APIを試す
+
+テストデータを入れます（データベースを起動し、一度バックエンドを起動してテーブルを作った後で、リポジトリの一番上のフォルダで実行）。
+
+```
+docker compose cp backend/db/testdata.sql db:/tmp/testdata.sql
+docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d taskboard -f /tmp/testdata.sql'
+```
+
+テストデータは `tasks` テーブルが空のときだけ入ります。何度実行しても、重複したり消えたりしません。
+
+バックエンドを起動した状態で、ブラウザで次のURLを開くと、データがJSON形式で表示されます。
+
+| URL | 内容 |
+| --- | --- |
+| http://localhost:8080/api/tasks | すべてのタスク（列の順、列の中の順番） |
+| http://localhost:8080/api/tasks/番号 | 指定した番号（一覧の `id`）のタスク1件。ない番号は404 |
 
 データベースを止めるときは、一番上のフォルダで `docker compose down` を実行します。保存したデータは消えずに残ります。
 
