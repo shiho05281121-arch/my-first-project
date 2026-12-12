@@ -43,8 +43,12 @@ function check(command, cwd) {
   for (const segment of stripped.split(/&&|\|\||[;|\n&]/)) {
     const words = segment.trim().split(/\s+/);
 
-    if (/\bgh\s+pr\s+merge\b/.test(segment) || (/\bgh\s+api\b/.test(segment) && /\/merges?\b|mergePullRequest/.test(command))) {
-      return 'マージは利用者が GitHub の画面で行います。Claude はマージしないでください。';
+    // 指示されたマージは gh pr merge で行う（実行前の確認は settings.json の ask が出す）
+    if (/\bgh\s+pr\s+merge\b/.test(segment) && /\s--(admin|auto)\b/.test(segment)) {
+      return 'マージに --admin や --auto は使えません。';
+    }
+    if (/\bgh\s+api\b/.test(segment) && /\/merges?\b|mergePullRequest/.test(command)) {
+      return 'API でのマージはできません。利用者の指示があるときに、gh pr merge を使ってください。';
     }
 
     const git = parseGit(words);
