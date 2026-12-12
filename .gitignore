@@ -1,0 +1,5 @@
+# データベースのパスワードなどを書いたファイル（Git に入れない）
+.env
+
+# Claude Code の、このパソコンだけの設定
+.claude/settings.local.json

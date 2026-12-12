@@ -1,0 +1,33 @@
+name: pr-check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  issues: read
+
+jobs:
+  pr-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: ブランチ名とイシュー番号を確認する
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.head_ref }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+
+          [[ "$BRANCH" =~ ^(feature|fix|docs|chore)/([0-9]+)-[a-z0-9-]+$ ]] \
+            || fail "ブランチ名は「種類/イシュー番号-説明」にしてください（例：feature/12-add-task-api）"
+          number="${BASH_REMATCH[2]}"
+
+          grep -qiE "closes #${number}([^0-9]|\$)" <<< "$BODY" \
+            || fail "プルリクエストの本文に「Closes #${number}」を書いてください"
+
+          result=$(gh api "repos/$REPO/issues/$number" --jq 'if .pull_request then "pr" else .state end') \
+            || fail "イシュー #${number} が見つかりません"
+          [[ "$result" == "open" ]] || fail "#${number} は開いているイシューではありません"

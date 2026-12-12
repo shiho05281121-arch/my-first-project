@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク管理アプリ（画面モック）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>タスク管理アプリ</h1>
+    <!-- サーバーと通信できなかったときだけ表示する -->
+    <p id="error-message" class="error" role="alert" hidden></p>
+  </header>
+
+  <main class="board">
+    <section class="column">
+      <h2>やること</h2>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <section class="column">
+      <h2>作業中</h2>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <section class="column">
+      <h2>完了</h2>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+  </main>
+
+  <!-- モック専用（本番にはありません） -->
+  <aside class="mock-tools">
+    これは画面イメージ確認用のモックです。保存はされず、再読み込みでサンプルに戻ります。
+    <button type="button" id="show-error">エラー表示を試す</button>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

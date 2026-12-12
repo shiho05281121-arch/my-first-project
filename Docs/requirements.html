@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>タスク管理アプリ 要件定義書</title>
+<style>
+  :root { --accent: #1d6fa5; --line: #d9dee5; --muted: #5b6675; --bg: #f5f7fa; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif; color: #1f2933; background: var(--bg); line-height: 1.75; }
+  header.site { background: var(--accent); color: white; padding: 20px 32px; }
+  header.site h1 { margin: 0; font-size: 22px; }
+  header.site p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+  .layout { display: flex; max-width: 1280px; margin: 0 auto; }
+  nav.toc { position: sticky; top: 0; align-self: flex-start; width: 260px; flex-shrink: 0; max-height: 100vh; overflow-y: auto; padding: 24px 16px; font-size: 13px; }
+  nav.toc ul { list-style: none; margin: 0; padding: 0; }
+  nav.toc > ul > li { margin-bottom: 10px; }
+  nav.toc > ul > li > a { font-weight: bold; color: #1f2933; }
+  nav.toc ul ul { padding-left: 12px; margin-top: 2px; }
+  nav.toc ul ul a { color: var(--muted); }
+  nav.toc a { text-decoration: none; display: block; padding: 2px 6px; border-radius: 4px; }
+  nav.toc a:hover { background: #e3ebf3; }
+  main { flex: 1; min-width: 0; padding: 24px 32px 80px; }
+  .doc { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 28px 36px; margin-bottom: 28px; }
+  .doc-title { margin: 0 0 16px; font-size: 24px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+  h3 { font-size: 18px; margin: 32px 0 10px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  h4 { font-size: 15px; margin: 22px 0 8px; }
+  h5 { font-size: 14px; margin: 18px 0 6px; }
+  a { color: var(--accent); }
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2f6; white-space: nowrap; }
+  tbody tr:nth-child(even) td { background: #fafbfc; }
+  blockquote { margin: 12px 0; padding: 8px 14px; border-left: 4px solid var(--line); color: var(--muted); background: #fafbfc; }
+  code { background: #eef2f6; padding: 1px 5px; border-radius: 4px; font-size: 90%; }
+  pre { background: #f6f8fa; border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; }
+  .diagram { margin: 14px 0 20px; }
+  .diagram pre.mermaid { background: white; text-align: center; }
+  li.check { list-style: none; margin-left: -20px; }
+  .box { display: inline-block; width: 16px; height: 16px; border: 1px solid var(--muted); border-radius: 3px; margin-right: 8px; vertical-align: -2px; font-size: 12px; line-height: 14px; text-align: center; }
+  @media (max-width: 900px) { .layout { display: block; } nav.toc { position: static; width: auto; max-height: none; } .doc { padding: 20px; } main { padding: 16px; } }
+  @media print { nav.toc, header.site p { display: none; } body { background: white; } .doc { border: none; page-break-after: always; } }
+</style>
+</head>
+<body>
+<header class="site">
+  <h1>タスク管理アプリ 要件定義書</h1>
+  <p>Docs/ 配下の要件定義書と関連文書（8件）を1ページにまとめたものです。</p>
+</header>
+<div class="layout">
+  <nav class="toc" aria-label="目次"><ul><li><a href="#doc1">タスク管理アプリ 要件定義書</a><ul><li><a href="#doc1-s1">改訂履歴</a></li><li><a href="#doc1-s2">1. 背景と目的</a></li><li><a href="#doc1-s6">2. 概要と範囲</a></li><li><a href="#doc1-s8">3. 要件の文書一覧</a></li><li><a href="#doc1-s9">4. 今後の追加候補</a></li><li><a href="#doc1-s10">5. 未決事項</a></li></ul></li><li><a href="#doc2">機能一覧</a><ul><li><a href="#doc2-s1">画面の機能</a></li><li><a href="#doc2-s2">バックエンドの機能</a></li></ul></li><li><a href="#doc3">ユースケースと操作フロー</a><ul><li><a href="#doc3-s1">UC-01 タスクを登録する</a></li><li><a href="#doc3-s2">UC-02 タスクの進み具合を更新する</a></li><li><a href="#doc3-s3">UC-03 タスクの順番を変える</a></li><li><a href="#doc3-s4">UC-04 タスクを直す</a></li><li><a href="#doc3-s5">UC-05 タスクを消す</a></li><li><a href="#doc3-s6">UC-06 前回の続きから使う</a></li><li><a href="#doc3-s7">UC-07 優先度順・期限順に並べる</a></li></ul></li><li><a href="#doc4">画面仕様書</a><ul><li><a href="#doc4-s1">画面一覧</a></li><li><a href="#doc4-s2">画面レイアウト</a></li><li><a href="#doc4-s3">画面項目</a></li><li><a href="#doc4-s4">カードの表示状態</a></li><li><a href="#doc4-s5">操作の決まり</a></li><li><a href="#doc4-s6">画面遷移</a></li></ul></li><li><a href="#doc5">非機能要件</a><ul><li><a href="#doc5-s1">動作環境と互換性</a></li><li><a href="#doc5-s2">性能と容量</a></li><li><a href="#doc5-s3">可用性とデータの保全</a></li><li><a href="#doc5-s4">セキュリティとプライバシー</a></li><li><a href="#doc5-s5">使いやすさ</a></li><li><a href="#doc5-s6">保守性と移行</a></li><li><a href="#doc5-s7">確認の方法</a></li></ul></li><li><a href="#doc6">ER図</a></li><li><a href="#doc7">データベース設計</a><ul><li><a href="#doc7-s1">データの流れ</a></li><li><a href="#doc7-s2">保存するデータ</a></li></ul></li><li><a href="#doc8">技術スタック</a><ul><li><a href="#doc8-s1">画面（フロントエンド）</a></li><li><a href="#doc8-s2">バックエンド</a></li><li><a href="#doc8-s3">データベース</a></li><li><a href="#doc8-s4">開発の道具とその他</a></li><li><a href="#doc8-s5">技術上の制約</a></li></ul></li></ul></nav>
+  <main>
+<section class="doc" id="doc1">
+<h2 class="doc-title">タスク管理アプリ 要件定義書</h2>
+<h3 id="doc1-s1">改訂履歴</h3>
+<div class="table-wrap"><table><thead><tr><th>版</th><th>日付</th><th>内容</th></tr></thead><tbody><tr><td>1.0</td><td>2026-12-09</td><td>初版</td></tr><tr><td>1.1</td><td>2026-12-09</td><td>背景と目的、ユースケース、画面仕様、非機能要件の詳細、技術選定を追加</td></tr><tr><td>1.2</td><td>2026-12-09</td><td>対応ブラウザにFirefoxを追加。タスク削除の前に確認を表示するよう変更</td></tr><tr><td>1.3</td><td>2026-12-09</td><td>画面遷移、データの流れ、ER図を追加</td></tr><tr><td>2.0</td><td>2026-12-09</td><td>バックエンド（サーバー側のプログラムとデータ保存）を追加。1人利用のまま、マルチユーザーは対象外</td></tr><tr><td>2.1</td><td>2026-12-09</td><td>文書を内容ごとに分割。本書は概要と各文書へのリンクだけにした（要件の内容は変更なし）</td></tr><tr><td>2.2</td><td>2026-12-10</td><td>優先度（F-09）と、ボタンでの並び替え（F-10、UC-07）を追加</td></tr><tr><td>2.3</td><td>2026-12-10</td><td>技術スタックを確定（画面はReact、バックエンドはJavaとSpring Boot、データベースはPostgreSQL）</td></tr></tbody></table></div>
+<h3 id="doc1-s2">1. 背景と目的</h3>
+<h4 id="doc1-s3">1.1 背景</h4>
+<p>スクールの課題として、Trello風のタスク管理アプリを作る。実際の業務で使うことは想定せず、学習を主な目的とする。</p>
+<h4 id="doc1-s4">1.2 目的</h4>
+<ul><li>システム開発の流れ（要件定義から実装まで）を、小さなアプリで一通り経験する</li><li>画面はReact、バックエンドはJavaとSpring Bootを使って、動くWebアプリを作る</li><li>Gitで変更を記録し、GitHubで管理する</li><li>バックエンド（サーバー側のプログラム）を作り、データをサーバーに保存する仕組みを経験する</li><li>要件を文書にまとめる練習をする</li></ul>
+<h4 id="doc1-s5">1.3 達成の基準</h4>
+<ul><li><a href="#doc2">機能一覧</a>の画面の機能（F-01〜F-10）とバックエンドの機能（B-01〜B-07）がすべて動作する</li><li>本書が、第三者に作るものを説明できる内容になっている</li></ul>
+<h3 id="doc1-s6">2. 概要と範囲</h3>
+<p>タスクを3つの状態に分け、進み具合をひと目で分かるようにするTrello風のWebアプリです。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>利用者</td><td>個人（1人で使う）。ログインは行わない</td></tr><tr><td>構成</td><td>画面（ブラウザ）と、データを保存するバックエンド（サーバー）の2つ</td></tr><tr><td>利用環境</td><td>パソコンのWebブラウザ。サーバーは自分のパソコン上で動かす（仮。未決事項を参照）</td></tr><tr><td>現在の状況</td><td>画面の機能（F-01〜F-10）は、データをブラウザに保存する形で実装済み。バックエンドは未実装</td></tr></tbody></table></div>
+<h4 id="doc1-s7">範囲外（今回は作らないもの）</h4>
+<ul><li>複数人での利用（ログイン、ユーザーごとのデータの分離、共有）。今回は1人専用とする</li><li>担当者、ラベル、詳しいメモ</li><li>列の追加、削除、名前の変更</li><li>スマホなど、指での操作</li><li>データの自動バックアップ</li><li>以前にブラウザへ保存したデータの引き継ぎ</li></ul>
+<h3 id="doc1-s8">3. 要件の文書一覧</h3>
+<p>詳細は、次の文書に1か所だけ書きます。本書には概要だけを書き、詳細は書きません（二重に書いて食い違うのを防ぐため）。</p>
+<div class="table-wrap"><table><thead><tr><th>文書</th><th>概要</th></tr></thead><tbody><tr><td><a href="#doc2">機能一覧</a></td><td>画面の機能（F-01〜F-10）と、バックエンドの機能（B-01〜B-07）</td></tr><tr><td><a href="#doc3">ユースケース</a></td><td>利用者の7つの操作（UC-01〜UC-07）と、その手順・代替フロー</td></tr><tr><td><a href="#doc4">画面仕様書</a></td><td>ボード画面のレイアウト、画面項目、カードの表示状態、操作の決まり、画面遷移</td></tr><tr><td><a href="#doc5">非機能要件</a></td><td>動作環境、性能、データの保全、セキュリティ、使いやすさ、保守性、確認の方法</td></tr><tr><td><a href="#doc6">ER図</a></td><td>扱うデータ（タスクと列）の関係</td></tr><tr><td><a href="#doc7">データベース設計</a></td><td>データの流れと、保存するデータの項目</td></tr><tr><td><a href="#doc8">技術スタック</a></td><td>使う技術とその理由、技術上の制約</td></tr></tbody></table></div>
+<p>ID（F-、B-、UC-）は、文書をまたいで同じものを指します。例：UC-01は、F-02とF-08に対応します。</p>
+<h3 id="doc1-s9">4. 今後の追加候補</h3>
+<p>次の機能は今回は含めず、今後追加します。優先順位はまだ決めていません。</p>
+<div class="table-wrap"><table><thead><tr><th>候補</th><th>内容</th></tr></thead><tbody><tr><td>自動バックアップ</td><td>データを、決まった間隔で自動的に別の場所へ複製する</td></tr><tr><td>担当者</td><td>タスクごとに担当する人を設定する</td></tr><tr><td>ラベル</td><td>種類ごとに色や名前を付ける</td></tr><tr><td>詳しいメモ</td><td>タスクに長い説明を書く</td></tr><tr><td>列の管理</td><td>列の追加、削除、名前の変更</td></tr><tr><td>マルチユーザー対応</td><td>ログインを付け、ユーザーごとにボードを分ける。他の人との共有も含む</td></tr><tr><td>スマホ対応</td><td>指でカードを動かせるようにする</td></tr></tbody></table></div>
+<p>追加するときは、先に<a href="#doc2">機能一覧</a>へ書き足し、内容を決めてから作ります。</p>
+<h3 id="doc1-s10">5. 未決事項</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>内容</th><th>決まったら</th></tr></thead><tbody><tr><td>動かす場所</td><td>自分のパソコンの中だけを仮の前提にしている。公開する場合は、ログインなどの安全対策が必要になる</td><td><a href="#doc5">非機能要件</a>の「動作環境と互換性」「セキュリティとプライバシー」を見直す</td></tr><tr><td>以前のデータの引き継ぎ</td><td>ブラウザに保存した以前のデータは、引き継がない方針にしている</td><td><a href="#doc5">非機能要件</a>の「保守性と移行」を確認する</td></tr></tbody></table></div>
+</section>
+<section class="doc" id="doc2">
+<h2 class="doc-title">機能一覧</h2>
+<p>機能要件は「アプリで何ができるか」です。</p>
+<h3 id="doc2-s1">画面の機能</h3>
+<p>利用者が操作する機能は次の10個です。</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>機能</th><th>内容</th></tr></thead><tbody><tr><td>F-01</td><td>ボード表示</td><td>「やること」「作業中」「完了」の3列を表示する</td></tr><tr><td>F-02</td><td>タスク追加</td><td>内容を入力し、「追加」ボタンかEnterキーで列の一番下に追加する。空欄や空白だけの場合は追加しない</td></tr><tr><td>F-03</td><td>タスク削除</td><td>「×」を押すと確認を表示し、「OK」を選ぶと削除する。「キャンセル」を選ぶと削除しない</td></tr><tr><td>F-04</td><td>タスク移動</td><td>カードをドラッグして別の列へ移す</td></tr><tr><td>F-05</td><td>タスク並び替え</td><td>カードをドラッグして、同じ列や移動先の好きな位置に置く</td></tr><tr><td>F-06</td><td>データ保存</td><td>追加、削除、編集、移動のたびに自動でサーバーに保存し、次に開いたときに同じ列と順番で表示する。保存に失敗したときはエラーメッセージを表示する</td></tr><tr><td>F-07</td><td>タスク編集</td><td>内容と期限を変更する。「保存」で確定し、「キャンセル」で元に戻す。内容が空の場合は保存しない</td></tr><tr><td>F-08</td><td>期限</td><td>任意で日付を設定する。期限の日を過ぎたタスクは日付を赤い太字にする（「完了」の列は除く）。表示は画面を開いたときや編集したときに更新する</td></tr><tr><td>F-09</td><td>優先度</td><td>タスクに「高」「中」「低」のいずれかを設定する。追加と編集のときに選び、選ばなければ「中」にする。カードに優先度の目印を表示する</td></tr><tr><td>F-10</td><td>ボタンでの並び替え</td><td>各列の上部にある「優先度順」「期限順」ボタンを押すと、その列の中だけでカードを並び替え、その順番を保存する。ほかの列は変わらず、列をまたいでは動かさない。並び替えた後もドラッグで動かせる</td></tr></tbody></table></div>
+<h3 id="doc2-s2">バックエンドの機能</h3>
+<p>画面からの要求を受けて、データを扱う機能です。URLやデータの形式など、作りの詳細は基本設計で決めます。</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>機能</th><th>内容</th><th>関連する画面の機能</th></tr></thead><tbody><tr><td>B-01</td><td>タスク一覧の提供</td><td>保存してあるすべてのタスクを、列と順番が分かる形で返す</td><td>F-01、F-06</td></tr><tr><td>B-02</td><td>タスクの登録</td><td>内容、期限、優先度、列を受け取り、その列の一番下に保存する</td><td>F-02、F-08、F-09</td></tr><tr><td>B-03</td><td>タスクの更新</td><td>内容、期限、優先度の変更を受け取り、保存する</td><td>F-07、F-08、F-09</td></tr><tr><td>B-04</td><td>タスクの削除</td><td>指定されたタスクを削除する</td><td>F-03</td></tr><tr><td>B-05</td><td>タスクの移動と並び替え</td><td>移動先の列と位置を受け取り、並び順を保存する</td><td>F-04、F-05、F-10</td></tr><tr><td>B-06</td><td>データの永続化</td><td>タスクをサーバー側のデータベースに保存し、サーバーを再起動しても残す</td><td>F-06</td></tr><tr><td>B-07</td><td>受け取った内容の確認</td><td>画面から受け取った内容が決められた範囲か確認し、問題があれば受け付けない。確認する内容の詳細は基本設計で決める</td><td>F-02、F-07</td></tr></tbody></table></div>
+</section>
+<section class="doc" id="doc3">
+<h2 class="doc-title">ユースケースと操作フロー</h2>
+<p>利用者は1人だけです。利用者が行う操作を次の7つに整理します。以降の「データを保存する」は、サーバーに保存することを指します。保存に失敗したときは、エラーメッセージを表示します（<a href="#doc5">非機能要件</a>の「可用性とデータの保全」）。</p>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>ユースケース</th><th>目的</th><th>対応する機能</th></tr></thead><tbody><tr><td>UC-01</td><td>タスクを登録する</td><td>やることを書き出す</td><td>F-02、F-08、F-09</td></tr><tr><td>UC-02</td><td>タスクの進み具合を更新する</td><td>作業の状態を反映する</td><td>F-04</td></tr><tr><td>UC-03</td><td>タスクの順番を変える</td><td>優先して取り組むものを上にする</td><td>F-05</td></tr><tr><td>UC-04</td><td>タスクを直す</td><td>内容、期限、優先度を修正する</td><td>F-07、F-08、F-09</td></tr><tr><td>UC-05</td><td>タスクを消す</td><td>不要になったものを片付ける</td><td>F-03</td></tr><tr><td>UC-06</td><td>前回の続きから使う</td><td>保存したタスクを見る</td><td>F-06</td></tr><tr><td>UC-07</td><td>優先度順・期限順に並べる</td><td>取り組む順番をまとめて整える</td><td>F-10</td></tr></tbody></table></div>
+<h3 id="doc3-s1">UC-01 タスクを登録する</h3>
+<p>前提：画面を開いている。</p>
+<ol><li>利用者が、登録したい列の入力欄にタスクの内容を入力する。</li><li>必要なら、期限の日付と優先度を選ぶ（優先度を選ばなければ「中」になる）。</li><li>「追加」ボタンを押す（入力欄でEnterキーを押してもよい）。</li><li>システムは、その列の一番下にカードを追加し、入力欄を空に戻す。</li><li>システムは、データを保存する。</li></ol>
+<p>代替フロー：手順3で内容が空欄、または空白だけの場合、システムは何も追加しない。</p>
+<h3 id="doc3-s2">UC-02 タスクの進み具合を更新する</h3>
+<ol><li>利用者が、カードをマウスで押したまま動かす。</li><li>別の列の上に来ると、カードがその列に入る位置に移り、薄く表示される。</li><li>利用者が、マウスのボタンを離す。</li><li>システムは、カードをその位置に置き、データを保存する。</li></ol>
+<h3 id="doc3-s3">UC-03 タスクの順番を変える</h3>
+<p>UC-02と同じ操作を、同じ列の中で行う。マウスの位置に合わせて、カードの入る位置が決まる。</p>
+<h3 id="doc3-s4">UC-04 タスクを直す</h3>
+<ol><li>利用者が、カードの「編集」ボタンを押す。</li><li>システムは、カードを内容と期限の入力欄、優先度の選択に切り替える。</li><li>利用者が、内容、期限、優先度を直し、「保存」ボタンを押す（Enterキーでもよい）。</li><li>システムは、直した内容でカードを表示し、データを保存する。</li></ol>
+<p>代替フロー：</p>
+<ul><li>手順3で「キャンセル」を押すと、変更を捨てて元の表示に戻る。</li><li>手順3で内容が空の場合、システムは保存しない。</li><li>期限を空にして保存すると、期限が消える。</li></ul>
+<h3 id="doc3-s5">UC-05 タスクを消す</h3>
+<ol><li>利用者が、カードの「×」ボタンを押す。</li><li>システムは、「このタスクを削除しますか？」という確認を、タスクの内容と一緒に表示する。</li><li>利用者が「OK」を選ぶ。</li><li>システムは、カードを削除し、データを保存する。削除したタスクは元に戻せない。</li></ol>
+<p>代替フロー：手順3で「キャンセル」を選ぶと、何も削除せずに元の表示に戻る。</p>
+<h3 id="doc3-s6">UC-06 前回の続きから使う</h3>
+<ol><li>利用者が、index.htmlを開く。</li><li>システムは、サーバーに保存してあるタスクを取得し、前回と同じ列と順番で表示する。保存データがない場合は、空の3列を表示する。</li></ol>
+<p>代替フロー：手順2でサーバーに接続できない場合、システムはタスクを表示せず、エラーメッセージを表示する。</p>
+<h3 id="doc3-s7">UC-07 優先度順・期限順に並べる</h3>
+<ol><li>利用者が、並び替えたい列の上部にある「優先度順」または「期限順」ボタンを押す。</li><li>システムは、その列の中だけでカードを並び替える。ほかの列は変わらず、カードが別の列へ移ることもない。<ul><li>優先度順：高、中、低の順。優先度が同じなら、期限の早い順。</li><li>期限順：期限の早い順。期限がないカードは列の一番下。期限が同じなら、優先度の高い順。</li><li>それでも同じカードどうしは、並び替える前の順番のままにする。</li></ul></li><li>システムは、並び替えた順番を保存する。</li></ol>
+<p>代替フロー：並び替えた後も、ドラッグで自由に動かせる（UC-02、UC-03）。</p>
+</section>
+<section class="doc" id="doc4">
+<h2 class="doc-title">画面仕様書</h2>
+<h3 id="doc4-s1">画面一覧</h3>
+<div class="table-wrap"><table><thead><tr><th>画面</th><th>内容</th></tr></thead><tbody><tr><td>ボード画面</td><td>アプリの唯一の画面。3列のボードと、すべての操作を持つ</td></tr></tbody></table></div>
+<h3 id="doc4-s2">画面レイアウト</h3>
+<p>画面の上部にタイトルがあり、その下に3つの列が左から並びます。各列の中は、上から「列の名前」「並び替えボタン（「優先度順」「期限順」）」「カード」「内容の入力欄」「期限の入力欄」「優先度の選択」「追加ボタン」の順です。次の図は、「やること」に1枚だけカードがある例です。</p>
+<div class="diagram"><pre class="mermaid">flowchart TB
+    subgraph TODO["やること"]
+        direction TB
+        T0["「優先度順」「期限順」ボタン"]
+        T1["カード&lt;br/&gt;［高］買い物　期限: 2026/12/10&lt;br/&gt;「編集」「×」"]
+        T2["内容の入力欄&lt;br/&gt;タスクを入力"]
+        T3["期限の入力欄&lt;br/&gt;年/月/日"]
+        T5["優先度の選択&lt;br/&gt;高・中・低"]
+        T4["「追加」ボタン"]
+        T0 ~~~ T1 ~~~ T2 ~~~ T3 ~~~ T5 ~~~ T4
+    end
+    subgraph DOING["作業中"]
+        direction TB
+        D0["「優先度順」「期限順」ボタン"]
+        D1["（カードが並ぶ）"]
+        D2["内容の入力欄"]
+        D3["期限の入力欄"]
+        D5["優先度の選択"]
+        D4["「追加」ボタン"]
+        D0 ~~~ D1 ~~~ D2 ~~~ D3 ~~~ D5 ~~~ D4
+    end
+    subgraph DONE["完了"]
+        direction TB
+        N0["「優先度順」「期限順」ボタン"]
+        N1["（カードが並ぶ）"]
+        N2["内容の入力欄"]
+        N3["期限の入力欄"]
+        N5["優先度の選択"]
+        N4["「追加」ボタン"]
+        N0 ~~~ N1 ~~~ N2 ~~~ N3 ~~~ N5 ~~~ N4
+    end</pre></div>
+<h3 id="doc4-s3">画面項目</h3>
+<div class="table-wrap"><table><thead><tr><th>場所</th><th>項目</th><th>種類</th><th>内容</th></tr></thead><tbody><tr><td>画面上部</td><td>タイトル</td><td>文字</td><td>「タスク管理アプリ」を表示する</td></tr><tr><td>画面上部</td><td>エラーメッセージ</td><td>文字</td><td>サーバーと通信できなかったときだけ、赤い文字で表示する</td></tr><tr><td>列</td><td>列の名前</td><td>文字</td><td>「やること」「作業中」「完了」。変更できない</td></tr><tr><td>列</td><td>優先度順ボタン</td><td>ボタン</td><td>列の名前のすぐ下に置く。その列の中だけを、優先度の高い順に並び替える。優先度が同じなら期限の早い順</td></tr><tr><td>列</td><td>期限順ボタン</td><td>ボタン</td><td>優先度順ボタンの右に置く。その列の中だけを、期限の早い順に並び替える。期限がないカードは下。期限が同じなら優先度の高い順</td></tr><tr><td>列</td><td>カード一覧</td><td>一覧</td><td>その列のカードを、上から順に並べる</td></tr><tr><td>追加欄</td><td>内容の入力欄</td><td>1行入力</td><td>薄い文字で「タスクを入力」と表示する</td></tr><tr><td>追加欄</td><td>期限の入力欄</td><td>日付選択</td><td>「期限」の見出しを付ける。入力は任意</td></tr><tr><td>追加欄</td><td>優先度の選択</td><td>選択</td><td>「優先度」の見出しを付ける。「高」「中」「低」から選ぶ。最初は「中」</td></tr><tr><td>追加欄</td><td>追加ボタン</td><td>ボタン</td><td>タスクを追加する</td></tr><tr><td>カード</td><td>優先度</td><td>目印</td><td>内容の前に「高」「中」「低」を色付きで表示する（高は赤、中はオレンジ、低は灰色）</td></tr><tr><td>カード</td><td>内容</td><td>文字</td><td>入力された文字をそのまま表示する。長い場合は折り返す</td></tr><tr><td>カード</td><td>期限</td><td>文字</td><td>設定した場合のみ、「期限: 2026/12/10」の形で表示する</td></tr><tr><td>カード</td><td>編集ボタン</td><td>ボタン</td><td>カードを編集用の表示に切り替える</td></tr><tr><td>カード</td><td>×ボタン</td><td>ボタン</td><td>確認を表示し、「OK」を選ぶとカードを削除する</td></tr></tbody></table></div>
+<h3 id="doc4-s4">カードの表示状態</h3>
+<div class="table-wrap"><table><thead><tr><th>状態</th><th>表示</th><th>条件</th></tr></thead><tbody><tr><td>通常</td><td>白いカード。優先度、内容、期限、編集、×を表示する</td><td>初期状態</td></tr><tr><td>期限切れ</td><td>期限の日付を赤い太字にする</td><td>期限が今日より前で、「完了」以外の列にある</td></tr><tr><td>編集中</td><td>内容と期限の入力欄、優先度の選択、「保存」「キャンセル」を表示する。ドラッグはできない</td><td>「編集」を押した後</td></tr><tr><td>移動中</td><td>カードを薄く表示する</td><td>ドラッグしている間</td></tr></tbody></table></div>
+<h3 id="doc4-s5">操作の決まり</h3>
+<ul><li>入力欄でEnterキーを押すと、「追加」または「保存」を押したのと同じ動作をする。</li><li>「×」を押すと、削除してよいかを確認するメッセージを表示する。メッセージにはタスクの内容を含める。</li><li>サーバーとの通信に失敗したときは、エラーメッセージを表示する。</li><li>カードの上にマウスを置くと、つかめる形のマウスの形になる。</li><li>画面の幅が狭いときは、列が下の段に折り返す。</li><li>画面の色：背景は青、列は薄い灰色、カードは白。</li></ul>
+<h3 id="doc4-s6">画面遷移</h3>
+<p>画面は「ボード画面」の1つだけで、別のページには移りません。そのため、遷移図は、ボード画面の中で起きる状態の変化を表します。</p>
+<div class="diagram"><pre class="mermaid">stateDiagram-v2
+    state "ボード画面（通常）" as Board
+    state "カードの編集中" as Edit
+    state "削除の確認" as Confirm
+
+    [*] --&gt; Board: index.htmlを開く
+    Board --&gt; Board: 追加 / ドラッグで移動・並び替え / ボタンで並び替え
+    Board --&gt; Edit: 「編集」を押す
+    Edit --&gt; Board: 「保存」または「キャンセル」
+    Board --&gt; Confirm: 「×」を押す
+    Confirm --&gt; Board: 「OK」で削除 / 「キャンセル」で何もしない</pre></div>
+<div class="table-wrap"><table><thead><tr><th>遷移</th><th>きっかけ</th><th>結果</th></tr></thead><tbody><tr><td>通常 → 編集中</td><td>「編集」を押す</td><td>そのカードが入力欄に変わる。他のカードは通常のまま</td></tr><tr><td>編集中 → 通常</td><td>「保存」または「キャンセル」</td><td>保存なら変更を反映してデータを保存する。キャンセルなら元の表示に戻る</td></tr><tr><td>通常 → 削除の確認</td><td>「×」を押す</td><td>確認のメッセージを表示する。操作が終わるまで他の操作はできない</td></tr><tr><td>削除の確認 → 通常</td><td>「OK」または「キャンセル」</td><td>OKならカードを削除してデータを保存する。キャンセルなら何も変えない</td></tr></tbody></table></div>
+<p>カードは、「やること」「作業中」「完了」のどの列にも自由に移せます（順番の決まりはありません）。</p>
+</section>
+<section class="doc" id="doc5">
+<h2 class="doc-title">非機能要件</h2>
+<p>非機能要件は「どんな条件や品質で動くか」です。数値は、このアプリの規模から決めた目標値で、まだ測っていないものは「未確認」と書いています。「現状」欄は、いまあるブラウザ保存版の画面の状態です。バックエンドが必要な項目は「未実装」と書いています。</p>
+<h3 id="doc5-s1">動作環境と互換性</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>対応ブラウザ</td><td>パソコン版の最新のGoogle Chrome、Microsoft Edge、Mozilla Firefox</td><td>EdgeとFirefoxで、追加、編集、期限、削除、保存の動作を確認済み。ドラッグ操作とChromeは未確認</td></tr><tr><td>対象外のブラウザ</td><td>Safari、スマホのブラウザ</td><td>動作は保証しない</td></tr><tr><td>画面の大きさ</td><td>幅1024px以上のパソコンの画面</td><td>未確認</td></tr><tr><td>操作方法</td><td>マウスとキーボード</td><td>-</td></tr><tr><td>動作する場所</td><td>自分のパソコン上でサーバーを動かす（仮。公開する場合は<a href="#doc1">要件定義書</a>の「未決事項」を参照）</td><td>未決</td></tr><tr><td>言語と文字</td><td>日本語。文字コードはUTF-8</td><td>対応済み</td></tr></tbody></table></div>
+<h3 id="doc5-s2">性能と容量</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>画面の表示</td><td>タスクが合計300枚まででも、ページを開いてから、サーバーのタスクを取得して表示するまで1秒以内</td><td>未確認</td></tr><tr><td>操作の反応</td><td>サーバーとの通信を含めて、追加、削除、編集、移動の結果が、操作の直後（0.5秒以内）に画面へ反映される</td><td>未確認</td></tr><tr><td>想定する量</td><td>タスクは全体で300枚まで。1枚あたりの内容は、日本語で200文字程度まで</td><td>未確認</td></tr><tr><td>保存の容量</td><td>想定する量（300枚）なら、データは約0.1MB以下。サーバーのデータベースの容量に十分収まる</td><td>概算</td></tr></tbody></table></div>
+<p>内容の文字数の上限は設けません。入力のルール（文字数の制限など）は基本設計で決めます。</p>
+<h3 id="doc5-s3">可用性とデータの保全</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>利用できる時間</td><td>サーバーを起動している間は使える。サーバーが自分のパソコン上なら、インターネットに接続していなくても使える</td><td>未実装</td></tr><tr><td>保存のタイミング</td><td>操作のたびに自動でサーバーに保存する。保存の操作は不要</td><td>未実装</td></tr><tr><td>データ消失のリスク</td><td>ブラウザの操作では、データは消えない。サーバーのデータの保存先を削除すると消える</td><td>未実装</td></tr><tr><td>バックアップ</td><td>自動では行わない。データの保存先を手作業でコピーすれば、バックアップできる構成にする</td><td>未実装</td></tr><tr><td>通信エラー</td><td>サーバーに接続できない、または保存に失敗したときは、エラーメッセージを表示する。保存できていないことが、利用者に分かる</td><td>未実装</td></tr><tr><td>破損したデータ</td><td>保存データが壊れていた場合の動作は、今回は決めない</td><td>未対応</td></tr></tbody></table></div>
+<h3 id="doc5-s4">セキュリティとプライバシー</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>認証</td><td>ログインは行わない（1人利用）。サーバーに接続できる人は、タスクを見たり変えたりできる。そのため、サーバーは自分のパソコンの中だけで動かし、外部に公開しない</td><td>前提</td></tr><tr><td>データの送信</td><td>データは、画面とサーバーの間だけでやり取りする。第三者のサービスには送らない</td><td>未実装</td></tr><tr><td>入力した文字の扱い</td><td>入力した文字は、画面を操作するプログラムとしてではなく、文字として表示する</td><td>対応済み</td></tr><tr><td>サーバーでの入力の扱い</td><td>受け取った文字が、データベースを不正に操作する命令として扱われないようにする</td><td>未実装</td></tr><tr><td>外部のプログラム</td><td>画面側もサーバー側も、<a href="#doc8">技術スタック</a>に書いたものに限って使う。画面側は、自分のサーバー以外とは通信しない</td><td>未実装</td></tr><tr><td>個人情報</td><td>個人情報や機密情報は、このアプリに入力しない前提とする</td><td>利用者への注意事項</td></tr></tbody></table></div>
+<h3 id="doc5-s5">使いやすさ</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>説明の要否</td><td>説明を読まなくても、追加、移動、削除ができる</td><td>未確認</td></tr><tr><td>入力の手間</td><td>追加と保存はEnterキーでもできる</td><td>対応済み</td></tr><tr><td>誤操作</td><td>削除の前に確認を表示する。削除したタスクは元に戻せない</td><td>対応済み</td></tr><tr><td>ボタンの名前</td><td>見た目が「×」のボタンにも、読み上げ用に「削除」の名前を付ける</td><td>対応済み</td></tr><tr><td>キーボードだけの操作</td><td>カードの移動と並び替えは、マウスが必要。今回は対応しない</td><td>未対応</td></tr></tbody></table></div>
+<h3 id="doc5-s6">保守性と移行</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>要件</th><th>現状</th></tr></thead><tbody><tr><td>構成</td><td>画面側は、Reactの部品（列、カードなど）ごとにファイルを分ける。画面側（frontend）とサーバー側（backend）は、別のフォルダに分けて管理する</td><td>未実装（いまの画面はHTML、CSS、JavaScriptの3ファイル）</td></tr><tr><td>管理</td><td>ソースコードと文書をGitで記録し、GitHubに保存する</td><td>対応済み</td></tr><tr><td>注釈</td><td>プログラムに、日本語で内容の説明を書く</td><td>対応済み</td></tr><tr><td>データ構造の変更</td><td>機能を追加してデータの構造を変えても、サーバーに保存済みのデータを失わずに引き継げる</td><td>未実装</td></tr><tr><td>以前のデータ</td><td>ブラウザに保存した以前のデータは、サーバーへ引き継がない</td><td>方針</td></tr><tr><td>導入</td><td>サーバーを起動し、ブラウザで開いて使う。起動の手順をREADMEに書く</td><td>未実装</td></tr></tbody></table></div>
+<h3 id="doc5-s7">確認の方法</h3>
+<ul><li>画面の動きは、手作業で確認する。</li><li>追加、編集、期限、削除（確認を含む）、保存の動きは、ブラウザ（EdgeとFirefox）を自動で操作する簡易テストで確認した（2026-12-09）。ドラッグ操作は、自動の確認ができていない。</li><li>性能は、タスクを300枚入れた状態での表示時間を測って確認する（未実施）。</li><li>バックエンドの機能（B-01〜B-07）は、画面を使わずに呼び出して確認する。JUnitとSpring Boot Test（MockMvc）で自動テストを書く。</li></ul>
+</section>
+<section class="doc" id="doc6">
+<h2 class="doc-title">ER図</h2>
+<p>扱うデータは「タスク」だけです。「列」は3つに固定していて、タスクがどの列に入っているかを覚えます。バックエンドでは、タスクを区別するための番号（ID）が必要になります。</p>
+<div class="diagram"><pre class="mermaid">erDiagram
+    BOARD_COLUMN ||--o{ TASK : "含む"
+
+    BOARD_COLUMN {
+        string name PK "やること・作業中・完了（固定3件）"
+    }
+    TASK {
+        int id PK "タスクを区別する番号（自動で付ける）"
+        string text "内容（必須）"
+        date due "期限（任意）"
+        string priority "優先度（高・中・低。初期値は中）"
+        string column_name FK "属する列"
+        int position "列の中での順番"
+    }</pre></div>
+<div class="table-wrap"><table><thead><tr><th>エンティティ</th><th>意味</th><th>保存</th><th>備考</th></tr></thead><tbody><tr><td>列（BOARD_COLUMN）</td><td>タスクを置く場所</td><td>基本設計で決める</td><td>3件に固定。データベースの表にするか、プログラムの中の固定値にするかは、基本設計で決める</td></tr><tr><td>タスク（TASK）</td><td>利用者が管理する1件のやること</td><td>する</td><td>1つの列に属する。1つの列には複数のタスクが入る</td></tr></tbody></table></div>
+<p>ユーザーを区別しないため、「ユーザー」のエンティティはありません。マルチユーザー対応を行うときに、追加します。</p>
+</section>
+<section class="doc" id="doc7">
+<h2 class="doc-title">データベース設計</h2>
+<h3 id="doc7-s1">データの流れ</h3>
+<p>利用者の操作は、画面からバックエンドへ要求として送られ、バックエンドがデータベースに記録します。画面を開いたときは、バックエンドがデータベースから読み出して、画面に返します。</p>
+<div class="diagram"><pre class="mermaid">flowchart LR
+    U["利用者"]
+    S["ボード画面（ブラウザ）"]
+    B["バックエンド（サーバー）"]
+    D[("データベース")]
+
+    U --&gt;|"入力・クリック・ドラッグ"| S
+    S --&gt;|"追加・編集・削除・移動の要求"| B
+    B --&gt;|"タスクの保存・更新・削除"| D
+    D --&gt;|"保存してあるタスク"| B
+    B --&gt;|"結果（成功か失敗か、最新のタスク）"| S
+    S --&gt;|"表示"| U</pre></div>
+<div class="table-wrap"><table><thead><tr><th>流れ</th><th>内容</th></tr></thead><tbody><tr><td>利用者 → 画面</td><td>内容の入力、期限の選択、ボタンのクリック、カードのドラッグ</td></tr><tr><td>画面 → バックエンド</td><td>追加、編集、削除、移動のいずれかの要求と、その内容。画面を開いたときは、タスク一覧の要求</td></tr><tr><td>バックエンド → データベース</td><td>タスクの保存、更新、削除。並び順も一緒に記録する</td></tr><tr><td>データベース → バックエンド</td><td>保存してあるタスクを、列と順番のとおりに読み出す</td></tr><tr><td>バックエンド → 画面</td><td>要求の結果（成功か失敗か）と、タスクの内容。失敗したときは、エラーメッセージの元になる情報</td></tr><tr><td>画面 → 利用者</td><td>カードの追加、変更、削除、位置の変更、エラーメッセージを表示する</td></tr></tbody></table></div>
+<h3 id="doc7-s2">保存するデータ</h3>
+<p>保存先は、サーバー側のデータベースです。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>形式</th><th>必須</th><th>備考</th></tr></thead><tbody><tr><td>ID</td><td>数字</td><td>必須</td><td>自動で付ける。利用者は入力しない</td></tr><tr><td>内容</td><td>文字</td><td>必須</td><td></td></tr><tr><td>期限</td><td>日付（年-月-日）</td><td>任意</td><td></td></tr><tr><td>優先度</td><td>「高」「中」「低」のいずれか</td><td>必須</td><td>選ばなければ「中」にする</td></tr><tr><td>列</td><td>「やること」「作業中」「完了」のいずれか</td><td>必須</td><td></td></tr><tr><td>順番</td><td>数字</td><td>必須</td><td>列の中での位置。移動や並び替え（ボタンでの並び替えを含む）で更新する</td></tr></tbody></table></div>
+</section>
+<section class="doc" id="doc8">
+<h2 class="doc-title">技術スタック</h2>
+<p>画面はReact、バックエンドはJavaとSpring Boot、データベースはPostgreSQLを使います（スクールの指定）。そのほかの道具は、この3つに合わせて選びました。</p>
+<h3 id="doc8-s1">画面（フロントエンド）</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>選定</th><th>選んだ理由</th><th>見送った案と理由</th></tr></thead><tbody><tr><td>画面の作成</td><td>React 19、JavaScript</td><td>指定。画面を部品（列、カードなど）に分けて作れる</td><td>Next.js：今回は対象外とする。TypeScript：覚えることが増えるため、今回は使わない</td></tr><tr><td>開発の環境</td><td>Vite（Node.jsのLTS版、npm）</td><td>Reactの標準的な始め方で、起動と画面の反映が速い</td><td>Create React App：開発が終了している</td></tr><tr><td>画面とサーバーの通信</td><td>ブラウザ標準のfetchで、HTTPを使ってJSON形式のデータをやり取りする</td><td>追加のライブラリが不要。URLやデータの形式は基本設計で決める</td><td>axios等の通信ライブラリ：今回の規模では不要</td></tr><tr><td>開発中のつなぎ方</td><td>Viteの転送機能（プロキシ）で、<code>/api</code> への要求をSpring Bootへ送る</td><td>画面とサーバーを別々に起動しても、追加の設定（CORS）なしでつながる</td><td>-</td></tr><tr><td>カードの移動</td><td>ブラウザ標準のドラッグ＆ドロップ</td><td>追加のライブラリが不要</td><td>専用のライブラリ（dnd-kit等）：学習の対象から外れる。スマホ対応が必要になれば再検討する</td></tr><tr><td>日付の入力</td><td>ブラウザ標準の日付選択</td><td>追加の部品が不要</td><td>カレンダー部品：外部の部品が増える</td></tr><tr><td>削除の確認</td><td>ブラウザ標準の確認メッセージ</td><td>追加の部品が不要で、簡単に作れる</td><td>自作の確認画面：今回は手間に見合わない</td></tr></tbody></table></div>
+<h3 id="doc8-s2">バックエンド</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>選定</th><th>選んだ理由</th><th>見送った案と理由</th></tr></thead><tbody><tr><td>言語とフレームワーク</td><td>Java 21（LTS版）、Spring Boot 4</td><td>指定。Javaは長期サポート版を使う。Spring Bootは、公式のひな型作成サイトで選べる現行版の4を使う</td><td>Spring Boot 3：無償サポート期間が終わっており、公式のひな型作成サイトでも選べない</td></tr><tr><td>APIの形</td><td>Spring Webで作る、JSON形式のREST API</td><td>画面（React）とサーバーの役割を分けられる</td><td>サーバーで画面を組み立てる方式（Thymeleaf）：Reactと役割が重なる</td></tr><tr><td>データベースの操作</td><td>Spring Data JPA（Hibernate）</td><td>書くSQLが少なくて済む。入力した文字が、データベースを不正に操作する命令として扱われるのを防げる</td><td>MyBatis：SQLをすべて手で書く必要がある</td></tr><tr><td>入力のチェック</td><td>Bean Validation</td><td>必須項目などの確認を、サーバー側でも行える</td><td>-</td></tr><tr><td>テーブルの変更管理</td><td>Flyway</td><td>テーブルの構造を変えても、保存済みのデータを引き継げる</td><td>自動作成の機能（ddl-auto）：構造を変えたときにデータが消えるおそれがある</td></tr><tr><td>ビルド</td><td>Gradle（Gradle Wrapper、Groovyで記述）</td><td>設定ファイル（build.gradle）が短く、読みやすい。Gradle Wrapperがあれば、Gradle本体を入れなくてよい</td><td>Maven：設定ファイル（pom.xml）がXMLで長くなる</td></tr><tr><td>テスト</td><td>JUnit 5、Spring Boot Test（MockMvc）</td><td>画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる</td><td>-</td></tr></tbody></table></div>
+<h3 id="doc8-s3">データベース</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>選定</th><th>選んだ理由</th><th>見送った案と理由</th></tr></thead><tbody><tr><td>データの保存</td><td>PostgreSQL 17（Docker で動かす）</td><td>指定。バックエンドを作る課題のため、サーバー側に保存する。Docker を使うと、パソコンに直接入れなくても同じ環境をすぐに用意できる</td><td>ブラウザの保存機能（localStorage）：現在の画面で使用中だが、バックエンドの課題にならないため、置き換える。SQLite等：指定外</td></tr></tbody></table></div>
+<h3 id="doc8-s4">開発の道具とその他</h3>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>選定</th><th>選んだ理由</th><th>見送った案と理由</th></tr></thead><tbody><tr><td>変更の管理</td><td>Git、GitHub</td><td>スクールの課題で使っており、変更の履歴が残る</td><td>-</td></tr><tr><td>開発の道具</td><td>Cursor（エディタ）、Claude Code（開発の支援）</td><td>スクールで使用している</td><td>-</td></tr><tr><td>動作確認</td><td>Microsoft Edge、Mozilla Firefox</td><td>手元で使えるため</td><td>-</td></tr></tbody></table></div>
+<h3 id="doc8-s5">技術上の制約</h3>
+<ul><li>ユーザーを区別する仕組みがないため、複数人での利用はできない。</li><li>ドラッグ＆ドロップは、スマホなど指での操作に標準では対応していない。</li><li>開発するには、JDK 21、Node.js、Docker Desktopを自分のパソコンに入れる必要がある。</li><li>画面側もReactなどの外部のプログラムを使う。使うものは、この文書に書いたものに限る。</li></ul>
+</section>
+  </main>
+</div>
+<!-- 図の表示に Mermaid を使う（インターネット接続が必要。オフラインでは図の元になる記述がそのまま表示される） -->
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+</script>
+</body>
+</html>

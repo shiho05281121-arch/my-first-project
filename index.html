@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>タスク管理アプリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>タスク管理アプリ</h1>
+
+  <!-- サーバーと通信できなかったときだけ、赤い文字で表示する（ふだんは隠しておく） -->
+  <p id="error-message" class="error-message" role="alert" hidden></p>
+
+  <!-- ボード全体 -->
+  <main class="board">
+    <!-- 1列目 -->
+    <section class="column">
+      <h2>やること</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <!-- 2列目 -->
+    <section class="column">
+      <h2>作業中</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+
+    <!-- 3列目 -->
+    <section class="column">
+      <h2>完了</h2>
+      <!-- この列の中だけを並び替えるボタン -->
+      <div class="sort-buttons">
+        <button type="button" class="sort-priority">優先度順</button>
+        <button type="button" class="sort-due">期限順</button>
+      </div>
+      <ul class="task-list"></ul>
+      <form class="add-form">
+        <input type="text" placeholder="タスクを入力" aria-label="タスクを入力">
+        <label>期限 <input type="date"></label>
+        <label>優先度
+          <select>
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+        </label>
+        <button type="submit">追加</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

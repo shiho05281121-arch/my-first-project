@@ -1,0 +1,23 @@
+# 開発用のデータベース（PostgreSQL 17）を Docker で動かす設定
+# 起動: docker compose up -d   停止: docker compose down
+# ユーザー名とパスワードは、同じフォルダの .env ファイルから読む（.env は Git に入れない）
+services:
+  db:
+    image: postgres:17
+    container_name: taskboard-db
+    environment:
+      POSTGRES_DB: taskboard
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"   # 自分のパソコンからだけ接続できる
+    volumes:
+      - db-data:/var/lib/postgresql/data   # コンテナを消してもデータが残る
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d taskboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
