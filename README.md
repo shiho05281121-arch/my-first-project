@@ -81,7 +81,7 @@ node tools/build-requirements-html.js
 2. 最新の `main` から、`種類/イシュー番号-説明` という名前のブランチを作る（例：`feature/12-add-task-api`）
 3. 変更をコミットしてプッシュする
 4. 本文に `Closes #番号` を書いたプルリクエストを作る
-5. 内容と自動チェックの結果を確認して、GitHubの画面でマージする
+5. 内容と自動チェックの結果を確認して、GitHubの画面でマージする（または Claude Code に「マージして」と指示する）
 
 詳しいルールは [CLAUDE.md](CLAUDE.md) にあります。
 
