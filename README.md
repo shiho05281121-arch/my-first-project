@@ -45,13 +45,15 @@ flowchart LR
 
 | 分類 | 技術 |
 | --- | --- |
-| 画面 | React 19、JavaScript、Vite 8 |
-| バックエンド | Java 21、Spring Boot 4.0、Spring Data JPA、Flyway、Gradle 9 |
-| データベース | PostgreSQL 17（Dockerで動かす） |
-| テスト | JUnit、Spring Boot Test（MockMvc） |
+| 画面 | React 19.3.1、JavaScript、Vite 8.4.2 |
+| バックエンド | Java 21、Spring Boot 4.0.10、Spring Data JPA 4.0.9、Flyway 11.14.1 |
+| パッケージ管理 | npm 11.21.3（Node.js 26.15.0） |
+| ビルドツール | 画面：Vite 8.4.2、バックエンド：Gradle 9.9.3 |
+| データベース | PostgreSQL 17.12（Dockerで動かす） |
+| テスト | JUnit 6.0.3、Spring Boot Test（MockMvc） |
 | 管理 | Git、GitHub、GitHub Actions |
 
-細かいバージョンと選んだ理由は [技術スタック](Docs/tech-stack.md) を参照してください。
+そのほかのバージョンと選んだ理由は [技術スタック](Docs/tech-stack.md) を参照してください。
 
 ## ドキュメント
 
