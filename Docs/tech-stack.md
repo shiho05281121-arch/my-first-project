@@ -9,7 +9,7 @@
 | 項目 | 選定 | 選んだ理由 | 見送った案と理由 |
 | --- | --- | --- | --- |
 | 画面の作成 | React 19、JavaScript | 指定。画面を部品（列、カードなど）に分けて作れる | Next.js：今回は対象外とする。TypeScript：覚えることが増えるため、今回は使わない |
-| 開発の環境 | Vite（Node.jsのLTS版、npm） | Reactの標準的な始め方で、起動と画面の反映が速い | Create React App：開発が終了している |
+| 開発の環境 | Vite 8、npm 11（Node.js 26のLTS版） | Reactの標準的な始め方で、起動と画面の反映が速い | Create React App：開発が終了している |
 | 画面とサーバーの通信 | ブラウザ標準のfetchで、HTTPを使ってJSON形式のデータをやり取りする | 追加のライブラリが不要。URLやデータの形式は基本設計で決める | axios等の通信ライブラリ：今回の規模では不要 |
 | 開発中のつなぎ方 | Viteの転送機能（プロキシ）で、`/api` への要求をSpring Bootへ送る | 画面とサーバーを別々に起動しても、追加の設定（CORS）なしでつながる | - |
 | カードの移動 | ブラウザ標準のドラッグ＆ドロップ | 追加のライブラリが不要 | 専用のライブラリ（dnd-kit等）：学習の対象から外れる。スマホ対応が必要になれば再検討する |
@@ -25,14 +25,14 @@
 | データベースの操作 | Spring Data JPA（Hibernate） | 書くSQLが少なくて済む。入力した文字が、データベースを不正に操作する命令として扱われるのを防げる | MyBatis：SQLをすべて手で書く必要がある |
 | 入力のチェック | Bean Validation | 必須項目などの確認を、サーバー側でも行える | - |
 | テーブルの変更管理 | Flyway | テーブルの構造を変えても、保存済みのデータを引き継げる | 自動作成の機能（ddl-auto）：構造を変えたときにデータが消えるおそれがある |
-| ビルド | Gradle（Gradle Wrapper、Groovyで記述） | 設定ファイル（build.gradle）が短く、読みやすい。Gradle Wrapperがあれば、Gradle本体を入れなくてよい | Maven：設定ファイル（pom.xml）がXMLで長くなる |
-| テスト | JUnit 5、Spring Boot Test（MockMvc） | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる | - |
+| ビルド | Gradle 9.9.3（Gradle Wrapper、Groovyで記述） | 設定ファイル（build.gradle）が短く、読みやすい。Gradle Wrapperがあれば、Gradle本体を入れなくてよい | Maven：設定ファイル（pom.xml）がXMLで長くなる |
+| テスト | JUnit、Spring Boot Test（MockMvc） | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる | - |
 
 ## データベース
 
 | 項目 | 選定 | 選んだ理由 | 見送った案と理由 |
 | --- | --- | --- | --- |
-| データの保存 | PostgreSQL 17（Docker で動かす） | 指定。バックエンドを作る課題のため、サーバー側に保存する。Docker を使うと、パソコンに直接入れなくても同じ環境をすぐに用意できる | ブラウザの保存機能（localStorage）：現在の画面で使用中だが、バックエンドの課題にならないため、置き換える。SQLite等：指定外 |
+| データの保存 | PostgreSQL 17.12（Docker で動かす） | 指定。バックエンドを作る課題のため、サーバー側に保存する。Docker を使うと、パソコンに直接入れなくても同じ環境をすぐに用意できる | ブラウザの保存機能（localStorage）：現在の画面で使用中だが、バックエンドの課題にならないため、置き換える。SQLite等：指定外 |
 
 ## 開発の道具とその他
 
@@ -41,6 +41,45 @@
 | 変更の管理 | Git、GitHub | スクールの課題で使っており、変更の履歴が残る | - |
 | 開発の道具 | Cursor（エディタ）、Claude Code（開発の支援） | スクールで使用している | - |
 | 動作確認 | Microsoft Edge、Mozilla Firefox | 手元で使えるため | - |
+
+## 使用しているバージョン
+
+バックエンドと画面の実装で決まったバージョンです（2026-12-13に確認）。設定ファイルを変更してバージョンが変わったときは、この表も直します。
+
+### 画面（フロントエンド）
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| React、React DOM | 19.3.1 | `frontend/package.json`、`package-lock.json` |
+| Vite | 8.4.2 | 同上 |
+| @vitejs/plugin-react | 6.3.1 | 同上 |
+| Node.js | 26.15.0 | 指定なし（開発したパソコンの版） |
+| npm | 11.21.3 | 指定なし（開発したパソコンの版） |
+
+### バックエンド
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| Java（Eclipse Temurin） | 21（開発した版は21.0.13.1） | `backend/build.gradle`（21を指定） |
+| Spring Boot | 4.0.10 | `backend/build.gradle` |
+| Spring Framework（Spring Web） | 7.0.11 | Spring Bootに合わせて自動で決まる |
+| Spring Data JPA | 4.0.9 | 同上 |
+| Hibernate ORM | 7.2.25 | 同上 |
+| Hibernate Validator（Bean Validation） | 9.0.3 | 同上 |
+| Flyway | 11.14.1 | 同上 |
+| PostgreSQL JDBCドライバー | 42.7.14 | 同上 |
+| JUnit | 6.0.3 | 同上 |
+| io.spring.dependency-management | 1.1.7 | `backend/build.gradle` |
+| Gradle（Gradle Wrapper） | 9.9.3 | `backend/gradle/wrapper/gradle-wrapper.properties` |
+
+### データベースと開発の道具
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| PostgreSQL | 17（開発した版は17.12） | `compose.yaml`（`postgres:17`） |
+| Docker | 29.10.1 | 指定なし（開発したパソコンの版） |
+| Docker Compose | 5.8.1 | 指定なし（開発したパソコンの版） |
+| Git | 2.56.1 | 指定なし（開発したパソコンの版） |
 
 ## 技術上の制約
 - ユーザーを区別する仕組みがないため、複数人での利用はできない。
