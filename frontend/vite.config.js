@@ -9,7 +9,7 @@ export default defineConfig({
     strictPort: true,
     // 画面から /api へ送った要求を、Spring Boot（8080番）へ転送する
     proxy: {
-      '/api': 'http://localhost:8080',
+      '/api': 'http://127.0.0.1:8080',
     },
   },
 });
