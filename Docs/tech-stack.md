@@ -26,7 +26,7 @@
 | 入力のチェック | Bean Validation | 必須項目などの確認を、サーバー側でも行える | - |
 | テーブルの変更管理 | Flyway | テーブルの構造を変えても、保存済みのデータを引き継げる | 自動作成の機能（ddl-auto）：構造を変えたときにデータが消えるおそれがある |
 | ビルド | Gradle（Gradle Wrapper、Groovyで記述） | 設定ファイル（build.gradle）が短く、読みやすい。Gradle Wrapperがあれば、Gradle本体を入れなくてよい | Maven：設定ファイル（pom.xml）がXMLで長くなる |
-| テスト | JUnit 5、Spring Boot Test（MockMvc） | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる | - |
+| テスト | JUnit、Spring Boot Test（MockMvc） | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる | - |
 
 ## データベース
 
@@ -41,6 +41,45 @@
 | 変更の管理 | Git、GitHub | スクールの課題で使っており、変更の履歴が残る | - |
 | 開発の道具 | Cursor（エディタ）、Claude Code（開発の支援） | スクールで使用している | - |
 | 動作確認 | Microsoft Edge、Mozilla Firefox | 手元で使えるため | - |
+
+## 使用しているバージョン
+
+バックエンドと画面の実装で決まったバージョンです（2026-12-13に確認）。設定ファイルを変更してバージョンが変わったときは、この表も直します。
+
+### 画面（フロントエンド）
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| React、React DOM | 19.3.1 | `frontend/package.json`、`package-lock.json` |
+| Vite | 8.4.2 | 同上 |
+| @vitejs/plugin-react | 6.3.1 | 同上 |
+| Node.js | 26.15.0 | 指定なし（開発したパソコンの版） |
+| npm | 11.21.3 | 指定なし（開発したパソコンの版） |
+
+### バックエンド
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| Java（Eclipse Temurin） | 21（開発した版は21.0.13.1） | `backend/build.gradle`（21を指定） |
+| Spring Boot | 4.0.10 | `backend/build.gradle` |
+| Spring Framework（Spring Web） | 7.0.11 | Spring Bootに合わせて自動で決まる |
+| Spring Data JPA | 4.0.9 | 同上 |
+| Hibernate ORM | 7.2.25 | 同上 |
+| Hibernate Validator（Bean Validation） | 9.0.3 | 同上 |
+| Flyway | 11.14.1 | 同上 |
+| PostgreSQL JDBCドライバー | 42.7.14 | 同上 |
+| JUnit | 6.0.3 | 同上 |
+| io.spring.dependency-management | 1.1.7 | `backend/build.gradle` |
+| Gradle（Gradle Wrapper） | 9.9.3 | `backend/gradle/wrapper/gradle-wrapper.properties` |
+
+### データベースと開発の道具
+
+| 技術 | バージョン | 決めている場所 |
+| --- | --- | --- |
+| PostgreSQL | 17（開発した版は17.12） | `compose.yaml`（`postgres:17`） |
+| Docker | 29.10.1 | 指定なし（開発したパソコンの版） |
+| Docker Compose | 5.8.1 | 指定なし（開発したパソコンの版） |
+| Git | 2.56.1 | 指定なし（開発したパソコンの版） |
 
 ## 技術上の制約
 - ユーザーを区別する仕組みがないため、複数人での利用はできない。
