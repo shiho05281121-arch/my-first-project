@@ -36,7 +36,7 @@ cd backend
 - `docker compose up -d`：データベースを起動します（リポジトリの一番上のフォルダで実行）。
 - `.\gradlew.bat bootRun`：バックエンドを起動します。起動するときに、Flywayが `backend/src/main/resources/db/migration/` のSQLを使ってテーブルを作ります。
 
-ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。画面はまだつないでいないので、ブラウザで http://localhost:8080 を開くとエラーページ（404）が出ますが、正常です。
+ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。8080番はAPI専用なので、ブラウザで http://localhost:8080 を開くとエラーページ（404）が出ますが、正常です。画面は次の「画面の起動方法」で開きます。
 
 ### APIを試す
 
@@ -66,6 +66,28 @@ docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d taskboard -f /tmp/test
 
 ### うまく動かないとき
 - `PKIX path building failed` と出る：ウイルス対策ソフト（Nortonなど）が通信を検査しているため、Javaが証明書を信用できていません。`C:\Users\（ユーザー名）\.gradle\gradle.properties` に `systemProp.javax.net.ssl.trustStoreType=Windows-ROOT` と書くと、Windowsの証明書を使うようになります。
+
+## 画面の起動方法
+`frontend/` フォルダにあります。今できるのは、タスクを3列のボードに表示するところまでです（追加、編集、削除、移動はまだできません）。
+
+### 必要なもの
+- Node.js（LTS版）
+
+### 起動
+先にバックエンドを起動しておきます。別のターミナルを開き、リポジトリの一番上のフォルダから次を実行します。
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+- `npm install`：使う部品をダウンロードします（最初の1回と、`package.json` が変わったときだけ）。
+- `npm run dev`：画面を起動します（止めるときは Ctrl + C）。
+
+ブラウザで http://localhost:5173 を開くとボード画面が表示されます。画面から `/api` への要求は、Viteがバックエンド（8080番）へ転送します。
+
+赤い文字で「サーバーと通信できませんでした」と出るときは、データベースとバックエンドが起動しているか確認してください。
 
 ## 要件定義書のHTML版
 Docs/ の要件定義書と関連文書を1ページにまとめた `Docs/requirements.html` は、次のコマンドで作り直せます（Node.jsが必要）。Markdownを直したら実行してください。
