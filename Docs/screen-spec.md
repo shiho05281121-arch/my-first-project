@@ -94,7 +94,7 @@ stateDiagram-v2
     state "カードの編集中" as Edit
     state "削除の確認" as Confirm
 
-    [*] --> Board: index.htmlを開く
+    [*] --> Board: 画面を開く
     Board --> Board: 追加 / ドラッグで移動・並び替え / ボタンで並び替え
     Board --> Edit: 「編集」を押す
     Edit --> Board: 「保存」または「キャンセル」
