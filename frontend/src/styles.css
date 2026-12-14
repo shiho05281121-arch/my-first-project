@@ -114,3 +114,33 @@ body {
 
 .add-form button { cursor: pointer; }
 .add-form button:disabled { cursor: default; }
+
+/* 並び替えボタン */
+.sort-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.sort-buttons button {
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* カードはつかんで動かせる。移動中は薄く表示する */
+.card { cursor: grab; }
+.card.dragging { opacity: 0.4; }
+
+.delete {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: #6b778c;
+  font-size: 18px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.delete:hover { color: #c9372c; }

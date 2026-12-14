@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { createTask, fetchTasks } from './api/tasks.ts';
+import { createTask, deleteTask, fetchTasks, moveTask, sortColumn } from './api/tasks.ts';
 import Board from './components/Board.tsx';
-import type { NewTask, Task } from './types.ts';
+import { moveInList } from './moveInList.ts';
+import type { NewTask, SortKey, Task, TaskStatus } from './types.ts';
 
 export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -33,6 +34,49 @@ export default function App() {
     }
   }
 
+  // 保存に失敗したときは、画面をサーバーに保存されている状態に戻す
+  async function showSaveFailure(message: string) {
+    setSaveError(message);
+    try {
+      setTasks(await fetchTasks());
+    } catch {
+      // 取得もできないときは、画面はそのままにする（エラーメッセージは表示済み）
+    }
+  }
+
+  async function removeTask(task: Task) {
+    if (!window.confirm(`このタスクを削除しますか？\n\n${task.content}`)) {
+      return;
+    }
+    try {
+      await deleteTask(task.id);
+      setTasks((current) => current.filter((t) => t.id !== task.id));
+      setSaveError('');
+    } catch {
+      await showSaveFailure('タスクを削除できませんでした。しばらくしてからもう一度お試しください。');
+    }
+  }
+
+  async function move(id: number, status: TaskStatus, position: number) {
+    // 返事を待たずに画面を動かして、カードが一瞬元に戻らないようにする
+    setTasks((current) => moveInList(current, id, status, position));
+    try {
+      setTasks(await moveTask(id, status, position));
+      setSaveError('');
+    } catch {
+      await showSaveFailure('タスクの移動を保存できませんでした。しばらくしてからもう一度お試しください。');
+    }
+  }
+
+  async function sort(status: TaskStatus, by: SortKey) {
+    try {
+      setTasks(await sortColumn(status, by));
+      setSaveError('');
+    } catch {
+      await showSaveFailure('並び替えを保存できませんでした。しばらくしてからもう一度お試しください。');
+    }
+  }
+
   return (
     <>
       <header className="top">
@@ -41,7 +85,7 @@ export default function App() {
           <p className="error" role="alert">{errorMessage}</p>
         )}
       </header>
-      <Board tasks={tasks} onAdd={addTask} />
+      <Board tasks={tasks} onAdd={addTask} onDelete={removeTask} onMove={move} onSort={sort} />
     </>
   );
 }
