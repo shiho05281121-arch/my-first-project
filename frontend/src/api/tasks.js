@@ -9,3 +9,16 @@ export async function fetchTasks() {
   }
   return response.json();
 }
+
+/** タスクを1件登録する。登録されたタスク（id と順番が付いたもの）が返ってくる。 */
+export async function createTask({ content, dueDate, priority, status }) {
+  const response = await fetch('/api/tasks', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content, dueDate, priority, status }),
+  });
+  if (!response.ok) {
+    throw new Error(`タスクの登録に失敗しました（${response.status}）`);
+  }
+  return response.json();
+}

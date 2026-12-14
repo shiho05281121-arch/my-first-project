@@ -86,3 +86,31 @@ body {
   color: #c9372c;
   font-weight: bold;
 }
+
+/* 列の下の追加欄 */
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.add-form input,
+.add-form select,
+.add-form button {
+  padding: 6px 8px;
+  font: inherit;
+}
+
+.add-form label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.add-form label input,
+.add-form label select { flex: 1; }
+
+.add-form button { cursor: pointer; }
+.add-form button:disabled { cursor: default; }

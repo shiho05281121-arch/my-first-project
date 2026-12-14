@@ -37,4 +37,14 @@ public class TaskService {
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "タスクが見つかりません"));
 	}
 
+	/** タスクを、指定された列の一番下に登録する。 */
+	@Transactional
+	public TaskResponse create(TaskCreateRequest request) {
+		int position = repository.findFirstByStatusOrderByPositionDesc(request.status())
+				.map(last -> last.getPosition() + 1)
+				.orElse(0);
+		Task task = new Task(request.content(), request.dueDate(), request.priority(), request.status(), position);
+		return TaskResponse.from(repository.save(task));
+	}
+
 }
