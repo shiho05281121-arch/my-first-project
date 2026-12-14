@@ -1,10 +1,18 @@
 package com.example.taskboard.task;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+
+import com.jayway.jsonpath.JsonPath;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -160,6 +168,119 @@ class TaskApiTest {
 		postTask(json).andExpect(status().isBadRequest());
 
 		assertEquals(0, countTasks());
+	}
+
+	private ResultActions move(long id, String status, int position) throws Exception {
+		return mockMvc.perform(put("/api/tasks/{id}/position", id).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"status\": \"" + status + "\", \"position\": " + position + "}"));
+	}
+
+	private ResultActions sort(String status, String by) throws Exception {
+		return mockMvc.perform(post("/api/tasks/sort").contentType(MediaType.APPLICATION_JSON)
+				.content("{\"status\": \"" + status + "\", \"by\": \"" + by + "\"}"));
+	}
+
+	// 一覧を取得して、列、内容、順番を上から確認する（「TODO:あ:0」の形）
+	private void assertBoard(String... expected) throws Exception {
+		String json = mockMvc.perform(get("/api/tasks")).andReturn().getResponse()
+				.getContentAsString(StandardCharsets.UTF_8);
+		List<Map<String, Object>> tasks = JsonPath.read(json, "$");
+		assertEquals(List.of(expected), tasks.stream()
+				.map(t -> t.get("status") + ":" + t.get("content") + ":" + t.get("position"))
+				.toList());
+	}
+
+	@Test
+	void タスクを削除すると残りの順番が詰まる() throws Exception {
+		insert("あ", null, "MEDIUM", "TODO", 0);
+		long id = insert("い", null, "MEDIUM", "TODO", 1);
+		insert("う", null, "MEDIUM", "TODO", 2);
+
+		mockMvc.perform(delete("/api/tasks/{id}", id)).andExpect(status().isNoContent());
+
+		assertBoard("TODO:あ:0", "TODO:う:1");
+		mockMvc.perform(delete("/api/tasks/{id}", id)).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void 別の列の指定した位置へ移せる() throws Exception {
+		long id = insert("あ", null, "MEDIUM", "TODO", 0);
+		insert("い", null, "MEDIUM", "TODO", 1);
+		insert("か", null, "MEDIUM", "DONE", 0);
+		insert("き", null, "MEDIUM", "DONE", 1);
+
+		move(id, "DONE", 1).andExpect(status().isOk());
+
+		assertBoard("TODO:い:0", "DONE:か:0", "DONE:あ:1", "DONE:き:2");
+	}
+
+	@Test
+	void 同じ列の中で順番を変えられる() throws Exception {
+		long id = insert("あ", null, "MEDIUM", "TODO", 0);
+		insert("い", null, "MEDIUM", "TODO", 1);
+		insert("う", null, "MEDIUM", "TODO", 2);
+
+		move(id, "TODO", 2).andExpect(status().isOk());
+		assertBoard("TODO:い:0", "TODO:う:1", "TODO:あ:2");
+
+		move(id, "TODO", 0).andExpect(status().isOk());
+		assertBoard("TODO:あ:0", "TODO:い:1", "TODO:う:2");
+	}
+
+	@Test
+	void 大きすぎる位置は一番下になる() throws Exception {
+		long id = insert("あ", null, "MEDIUM", "TODO", 0);
+		insert("か", null, "MEDIUM", "IN_PROGRESS", 0);
+
+		move(id, "IN_PROGRESS", 99).andExpect(status().isOk());
+
+		assertBoard("IN_PROGRESS:か:0", "IN_PROGRESS:あ:1");
+	}
+
+	@Test
+	void 移動の内容に問題があると受け付けない() throws Exception {
+		long id = insert("あ", null, "MEDIUM", "TODO", 0);
+
+		move(id, "UNKNOWN", 0).andExpect(status().isBadRequest());
+		move(id, "DONE", -1).andExpect(status().isBadRequest());
+		move(id + 1000, "DONE", 0).andExpect(status().isNotFound());
+
+		assertBoard("TODO:あ:0");
+	}
+
+	@Test
+	void 優先度順は同じ優先度なら期限の早い順になる() throws Exception {
+		insert("低", "2026-12-01", "LOW", "TODO", 0);
+		insert("高の期限なし", null, "HIGH", "TODO", 1);
+		insert("中", null, "MEDIUM", "TODO", 2);
+		insert("高の期限あり", "2026-12-20", "HIGH", "TODO", 3);
+		insert("他の列の低", null, "LOW", "DONE", 0);
+		insert("他の列の高", null, "HIGH", "DONE", 1);
+
+		sort("TODO", "PRIORITY").andExpect(status().isOk());
+
+		assertBoard("TODO:高の期限あり:0", "TODO:高の期限なし:1", "TODO:中:2", "TODO:低:3",
+				"DONE:他の列の低:0", "DONE:他の列の高:1");
+	}
+
+	@Test
+	void 期限順は期限なしが下で同じ期限なら優先度順になる() throws Exception {
+		insert("期限なし1", null, "MEDIUM", "TODO", 0);
+		insert("20日の低", "2026-12-20", "LOW", "TODO", 1);
+		insert("期限なし2", null, "MEDIUM", "TODO", 2);
+		insert("20日の高", "2026-12-20", "HIGH", "TODO", 3);
+		insert("10日", "2026-12-10", "LOW", "TODO", 4);
+
+		sort("TODO", "DUE_DATE").andExpect(status().isOk());
+
+		// 「期限なし1」と「期限なし2」は同じ順位なので、元の順番のまま
+		assertBoard("TODO:10日:0", "TODO:20日の高:1", "TODO:20日の低:2", "TODO:期限なし1:3", "TODO:期限なし2:4");
+	}
+
+	@Test
+	void 並び替えの内容に問題があると400になる() throws Exception {
+		sort("TODO", "UNKNOWN").andExpect(status().isBadRequest());
+		sort("UNKNOWN", "PRIORITY").andExpect(status().isBadRequest());
 	}
 
 }

@@ -50,6 +50,12 @@ public class Task {
 		this.position = position;
 	}
 
+	/** 列と、列の中の順番を変える。 */
+	void place(TaskStatus status, int position) {
+		this.status = status;
+		this.position = position;
+	}
+
 	public Long getId() {
 		return id;
 	}

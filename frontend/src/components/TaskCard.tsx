@@ -10,13 +10,33 @@ function today() {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
-export default function TaskCard({ task }: { task: Task }) {
+interface Props {
+  task: Task;
+  dragging: boolean;
+  onDelete: (task: Task) => void;
+  onDragStart: (task: Task) => void;
+  onDragEnd: () => void;
+}
+
+export default function TaskCard({ task, dragging, onDelete, onDragStart, onDragEnd }: Props) {
   const { content, dueDate, priority, status } = task;
   // 期限が今日より前で、「完了」以外なら期限切れ
   const overdue = dueDate !== null && dueDate < today() && status !== 'DONE';
 
   return (
-    <li className="card">
+    <li
+      className={dragging ? 'card dragging' : 'card'}
+      data-task-id={task.id}
+      draggable
+      onDragStart={(event) => {
+        event.dataTransfer.effectAllowed = 'move';
+        // Firefox は、データを入れないとドラッグが始まらない
+        event.dataTransfer.setData('text/plain', content);
+        // 別の列に移るとカードは作り直されるので、元のカードに直接「終わり」の処理を付ける
+        event.currentTarget.addEventListener('dragend', onDragEnd, { once: true });
+        onDragStart(task);
+      }}
+    >
       <span className={`priority priority-${priority.toLowerCase()}`}>
         {PRIORITY_LABELS[priority]}
       </span>
@@ -28,6 +48,15 @@ export default function TaskCard({ task }: { task: Task }) {
           </small>
         )}
       </div>
+      <button
+        type="button"
+        className="delete"
+        aria-label={`「${content}」を削除`}
+        title="削除"
+        onClick={() => onDelete(task)}
+      >
+        ×
+      </button>
     </li>
   );
 }

@@ -16,3 +16,6 @@ export interface Task {
 
 /** 新しく登録するときに送る内容。id と position はサーバーが決める。 */
 export type NewTask = Pick<Task, 'content' | 'dueDate' | 'priority' | 'status'>;
+
+/** 列の並び替えの種類（backend の SortKey と同じ）。 */
+export type SortKey = 'PRIORITY' | 'DUE_DATE';
