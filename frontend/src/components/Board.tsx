@@ -1,13 +1,19 @@
-import Column from './Column.jsx';
+import type { NewTask, Task, TaskStatus } from '../types.ts';
+import Column from './Column.tsx';
 
 // 左から並ぶ順。status はバックエンドの TaskStatus と同じ名前
-const COLUMNS = [
+const COLUMNS: { status: TaskStatus; title: string }[] = [
   { status: 'TODO', title: 'やること' },
   { status: 'IN_PROGRESS', title: '作業中' },
   { status: 'DONE', title: '完了' },
 ];
 
-export default function Board({ tasks, onAdd }) {
+interface Props {
+  tasks: Task[];
+  onAdd: (newTask: NewTask) => Promise<boolean>;
+}
+
+export default function Board({ tasks, onAdd }: Props) {
   return (
     <main className="board">
       {COLUMNS.map(({ status, title }) => (

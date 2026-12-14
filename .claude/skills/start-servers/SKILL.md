@@ -51,4 +51,4 @@ Get-NetTCPConnection -State Listen -LocalPort 8080,5173 -ErrorAction SilentlyCon
 
 ## 変えないもの
 
-`--port`、`--server.port`、`SERVER_PORT`、`frontend/vite.config.js` と `application.properties` のポート指定は、変えない。
+`--port`、`--server.port`、`SERVER_PORT`、`frontend/vite.config.ts` と `application.properties` のポート指定は、変えない。
