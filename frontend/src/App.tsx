@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { createTask, fetchTasks } from './api/tasks.js';
-import Board from './components/Board.jsx';
+import { createTask, fetchTasks } from './api/tasks.ts';
+import Board from './components/Board.tsx';
+import type { NewTask, Task } from './types.ts';
 
 export default function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
   // 読み込みと保存のエラーは別に持つ（保存に成功しても、読み込みのエラーは消さない）
   const [loadError, setLoadError] = useState('');
   const [saveError, setSaveError] = useState('');
@@ -19,7 +20,7 @@ export default function App() {
   }, []);
 
   // タスクを登録して、一覧に足す。成功したら true を返す
-  async function addTask(newTask) {
+  async function addTask(newTask: NewTask) {
     try {
       const created = await createTask(newTask);
       // 新しいタスクは列の一番下なので、一覧の最後に足せばよい

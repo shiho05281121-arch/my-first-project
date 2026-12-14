@@ -2,7 +2,7 @@
 
 ## 使用技術
 
-- 画面：React、Vite
+- 画面：React、TypeScript、Vite
 - バックエンド：Java 21、Spring Boot 4
 - データベース：PostgreSQL
 - Git、GitHub
