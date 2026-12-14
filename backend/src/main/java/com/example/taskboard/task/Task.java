@@ -50,6 +50,13 @@ public class Task {
 		this.position = position;
 	}
 
+	/** 内容、期限、優先度を変える。 */
+	void edit(String content, LocalDate dueDate, Priority priority) {
+		this.content = content;
+		this.dueDate = dueDate;
+		this.priority = priority;
+	}
+
 	/** 列と、列の中の順番を変える。 */
 	void place(TaskStatus status, int position) {
 		this.status = status;

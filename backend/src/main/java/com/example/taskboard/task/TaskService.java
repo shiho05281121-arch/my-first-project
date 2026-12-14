@@ -46,6 +46,14 @@ public class TaskService {
 		return TaskResponse.from(repository.save(task));
 	}
 
+	/** タスクの内容、期限、優先度を変える。変更はトランザクションの終わりに保存される。 */
+	@Transactional
+	public TaskResponse update(Long id, TaskUpdateRequest request) {
+		Task task = getTask(id);
+		task.edit(request.content(), request.dueDate(), request.priority());
+		return TaskResponse.from(task);
+	}
+
 	/** タスクを削除して、残ったタスクの順番を詰める。 */
 	@Transactional
 	public void delete(Long id) {

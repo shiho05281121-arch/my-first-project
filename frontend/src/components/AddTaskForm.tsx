@@ -32,7 +32,7 @@ export default function AddTaskForm({ status, onAdd }: Props) {
   }
 
   return (
-    <form className="add-form" onSubmit={handleSubmit}>
+    <form className="task-form add-form" onSubmit={handleSubmit}>
       <input
         type="text"
         value={content}

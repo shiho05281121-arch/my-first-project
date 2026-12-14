@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { moveInList } from '../moveInList.ts';
-import type { NewTask, SortKey, Task, TaskStatus } from '../types.ts';
+import type { NewTask, SortKey, Task, TaskStatus, TaskUpdate } from '../types.ts';
 import Column from './Column.tsx';
 
 // 左から並ぶ順。status はバックエンドの TaskStatus と同じ名前
@@ -13,6 +13,7 @@ const COLUMNS: { status: TaskStatus; title: string }[] = [
 interface Props {
   tasks: Task[];
   onAdd: (newTask: NewTask) => Promise<boolean>;
+  onUpdate: (id: number, update: TaskUpdate) => Promise<boolean>;
   onDelete: (task: Task) => void;
   onMove: (id: number, status: TaskStatus, position: number) => void;
   onSort: (status: TaskStatus, by: SortKey) => void;
@@ -25,7 +26,7 @@ interface Drag {
   position: number;
 }
 
-export default function Board({ tasks, onAdd, onDelete, onMove, onSort }: Props) {
+export default function Board({ tasks, onAdd, onUpdate, onDelete, onMove, onSort }: Props) {
   const [drag, setDrag] = useState<Drag | null>(null);
   // ドラッグ中は、カードを入る予定の場所に移して見せる（保存はまだしない）
   const shownTasks = drag ? moveInList(tasks, drag.id, drag.status, drag.position) : tasks;
@@ -67,6 +68,7 @@ export default function Board({ tasks, onAdd, onDelete, onMove, onSort }: Props)
           tasks={shownTasks.filter((task) => task.status === status)}
           draggingId={drag?.id ?? null}
           onAdd={onAdd}
+          onUpdate={onUpdate}
           onDelete={onDelete}
           onSort={onSort}
           onDragStart={startDrag}

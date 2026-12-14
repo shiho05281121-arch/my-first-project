@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { createTask, deleteTask, fetchTasks, moveTask, sortColumn } from './api/tasks.ts';
+import { createTask, deleteTask, fetchTasks, moveTask, sortColumn, updateTask } from './api/tasks.ts';
 import Board from './components/Board.tsx';
 import { moveInList } from './moveInList.ts';
-import type { NewTask, SortKey, Task, TaskStatus } from './types.ts';
+import type { NewTask, SortKey, Task, TaskStatus, TaskUpdate } from './types.ts';
 
 export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
@@ -41,6 +41,19 @@ export default function App() {
       setTasks(await fetchTasks());
     } catch {
       // 取得もできないときは、画面はそのままにする（エラーメッセージは表示済み）
+    }
+  }
+
+  // 編集した内容を保存する。成功したら true を返す
+  async function saveTask(id: number, update: TaskUpdate) {
+    try {
+      const saved = await updateTask(id, update);
+      setTasks((current) => current.map((t) => (t.id === id ? saved : t)));
+      setSaveError('');
+      return true;
+    } catch {
+      await showSaveFailure('タスクを保存できませんでした。しばらくしてからもう一度お試しください。');
+      return false;
     }
   }
 
@@ -85,7 +98,7 @@ export default function App() {
           <p className="error" role="alert">{errorMessage}</p>
         )}
       </header>
-      <Board tasks={tasks} onAdd={addTask} onDelete={removeTask} onMove={move} onSort={sort} />
+      <Board tasks={tasks} onAdd={addTask} onUpdate={saveTask} onDelete={removeTask} onMove={move} onSort={sort} />
     </>
   );
 }
