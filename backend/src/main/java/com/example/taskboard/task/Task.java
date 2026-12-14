@@ -41,6 +41,15 @@ public class Task {
 	protected Task() {
 	}
 
+	/** 新しく登録するタスクを作る。id はデータベースが付ける。 */
+	public Task(String content, LocalDate dueDate, Priority priority, TaskStatus status, int position) {
+		this.content = content;
+		this.dueDate = dueDate;
+		this.priority = priority;
+		this.status = status;
+		this.position = position;
+	}
+
 	public Long getId() {
 		return id;
 	}

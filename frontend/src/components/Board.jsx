@@ -7,13 +7,15 @@ const COLUMNS = [
   { status: 'DONE', title: '完了' },
 ];
 
-export default function Board({ tasks }) {
+export default function Board({ tasks, onAdd }) {
   return (
     <main className="board">
       {COLUMNS.map(({ status, title }) => (
         <Column
           key={status}
+          status={status}
           title={title}
+          onAdd={onAdd}
           // 列の中の順番はAPIがそろえて返すので、分けるだけでよい
           tasks={tasks.filter((task) => task.status === status)}
         />
