@@ -283,4 +283,59 @@ class TaskApiTest {
 		sort("UNKNOWN", "PRIORITY").andExpect(status().isBadRequest());
 	}
 
+	private ResultActions update(long id, String json) throws Exception {
+		return mockMvc.perform(put("/api/tasks/{id}", id).contentType(MediaType.APPLICATION_JSON).content(json));
+	}
+
+	@Test
+	void 内容と期限と優先度を変えられ列と順番は変わらない() throws Exception {
+		long id = insert("前", "2026-12-20", "LOW", "IN_PROGRESS", 2);
+
+		update(id, """
+				{"content": "　後 ", "dueDate": "2026-12-31", "priority": "HIGH"}
+				""")
+				.andExpect(status().isOk());
+
+		mockMvc.perform(get("/api/tasks/{id}", id))
+				.andExpect(jsonPath("$.content").value("後"))
+				.andExpect(jsonPath("$.dueDate").value("2026-12-31"))
+				.andExpect(jsonPath("$.priority").value("HIGH"))
+				.andExpect(jsonPath("$.status").value("IN_PROGRESS"))
+				.andExpect(jsonPath("$.position").value(2));
+	}
+
+	@Test
+	void 期限を空にすると期限が消える() throws Exception {
+		long id = insert("あ", "2026-12-20", "LOW", "TODO", 0);
+
+		update(id, """
+				{"content": "あ", "dueDate": null, "priority": "LOW"}
+				""")
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.dueDate").isEmpty());
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"{\"content\": \" 　 \", \"priority\": \"LOW\"}",
+			"{\"priority\": \"LOW\"}",
+			"{\"content\": \"後\"}",
+			"{\"content\": \"後\", \"priority\": \"UNKNOWN\"}" })
+	void 編集の内容に問題があると400になり変わらない(String json) throws Exception {
+		long id = insert("前", null, "LOW", "TODO", 0);
+
+		update(id, json).andExpect(status().isBadRequest());
+
+		mockMvc.perform(get("/api/tasks/{id}", id))
+				.andExpect(jsonPath("$.content").value("前"));
+	}
+
+	@Test
+	void 存在しないタスクの編集は404になる() throws Exception {
+		update(-1, """
+				{"content": "後", "priority": "LOW"}
+				""")
+				.andExpect(status().isNotFound());
+	}
+
 }

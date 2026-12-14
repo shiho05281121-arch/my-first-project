@@ -1,5 +1,5 @@
 // バックエンドのAPIを呼び出す処理
-import type { NewTask, SortKey, Task, TaskStatus } from '../types.ts';
+import type { NewTask, SortKey, Task, TaskStatus, TaskUpdate } from '../types.ts';
 
 /** すべてのタスクを取得する。列の順、列の中の順番で返ってくる。 */
 export async function fetchTasks(): Promise<Task[]> {
@@ -20,6 +20,19 @@ export async function createTask({ content, dueDate, priority, status }: NewTask
   });
   if (!response.ok) {
     throw new Error(`タスクの登録に失敗しました（${response.status}）`);
+  }
+  return response.json();
+}
+
+/** タスクの内容、期限、優先度を変える。変えた後のタスクが返ってくる。 */
+export async function updateTask(id: number, { content, dueDate, priority }: TaskUpdate): Promise<Task> {
+  const response = await fetch(`/api/tasks/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ content, dueDate, priority }),
+  });
+  if (!response.ok) {
+    throw new Error(`タスクの保存に失敗しました（${response.status}）`);
   }
   return response.json();
 }

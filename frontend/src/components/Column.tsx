@@ -1,5 +1,5 @@
 import type { DragEvent } from 'react';
-import type { NewTask, SortKey, Task, TaskStatus } from '../types.ts';
+import type { NewTask, SortKey, Task, TaskStatus, TaskUpdate } from '../types.ts';
 import AddTaskForm from './AddTaskForm.tsx';
 import TaskCard from './TaskCard.tsx';
 
@@ -9,6 +9,7 @@ interface Props {
   tasks: Task[];
   draggingId: number | null;
   onAdd: (newTask: NewTask) => Promise<boolean>;
+  onUpdate: (id: number, update: TaskUpdate) => Promise<boolean>;
   onDelete: (task: Task) => void;
   onSort: (status: TaskStatus, by: SortKey) => void;
   onDragStart: (task: Task) => void;
@@ -19,7 +20,7 @@ interface Props {
 
 export default function Column({
   status, title, tasks, draggingId,
-  onAdd, onDelete, onSort, onDragStart, onDragOver, onDrop, onDragEnd,
+  onAdd, onUpdate, onDelete, onSort, onDragStart, onDragOver, onDrop, onDragEnd,
 }: Props) {
   // マウスより上にあるカード（ドラッグ中のカードは除く）の枚数が、入る位置になる
   function positionAt(event: DragEvent<HTMLElement>) {
@@ -60,6 +61,7 @@ export default function Column({
             key={task.id}
             task={task}
             dragging={task.id === draggingId}
+            onUpdate={onUpdate}
             onDelete={onDelete}
             onDragStart={onDragStart}
             onDragEnd={onDragEnd}

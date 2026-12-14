@@ -87,33 +87,34 @@ body {
   font-weight: bold;
 }
 
-/* 列の下の追加欄 */
-.add-form {
+/* 追加欄と、編集中のカードの入力欄 */
+.task-form {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 12px;
 }
 
-.add-form input,
-.add-form select,
-.add-form button {
+.add-form { margin-top: 12px; }
+
+.task-form input,
+.task-form select,
+.task-form button {
   padding: 6px 8px;
   font: inherit;
 }
 
-.add-form label {
+.task-form label {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 14px;
 }
 
-.add-form label input,
-.add-form label select { flex: 1; }
+.task-form label input,
+.task-form label select { flex: 1; }
 
-.add-form button { cursor: pointer; }
-.add-form button:disabled { cursor: default; }
+.task-form button { cursor: pointer; }
+.task-form button:disabled { cursor: default; }
 
 /* 並び替えボタン */
 .sort-buttons {
@@ -144,3 +145,28 @@ body {
 }
 
 .delete:hover { color: #c9372c; }
+
+/* 編集中のカード */
+.card.editing { cursor: default; }
+.editing .task-form { flex: 1; min-width: 0; }
+.editing input,
+.editing select { min-width: 0; }
+
+.form-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.form-buttons button { flex: 1; }
+
+.edit {
+  flex-shrink: 0;
+  border: none;
+  background: none;
+  color: #6b778c;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.edit:hover { color: #1d6fa5; }

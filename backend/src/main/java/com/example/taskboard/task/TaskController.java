@@ -44,6 +44,11 @@ public class TaskController {
 		return ResponseEntity.created(URI.create("/api/tasks/" + created.id())).body(created);
 	}
 
+	@PutMapping("/{id}")
+	public TaskResponse update(@PathVariable Long id, @Valid @RequestBody TaskUpdateRequest request) {
+		return service.update(id, request);
+	}
+
 	@DeleteMapping("/{id}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable Long id) {

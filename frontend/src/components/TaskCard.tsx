@@ -1,4 +1,6 @@
-import type { Priority, Task } from '../types.ts';
+import { useState } from 'react';
+import type { Priority, Task, TaskUpdate } from '../types.ts';
+import EditTaskForm from './EditTaskForm.tsx';
 
 const PRIORITY_LABELS: Record<Priority, string> = { HIGH: '高', MEDIUM: '中', LOW: '低' };
 
@@ -13,15 +15,30 @@ function today() {
 interface Props {
   task: Task;
   dragging: boolean;
+  onUpdate: (id: number, update: TaskUpdate) => Promise<boolean>;
   onDelete: (task: Task) => void;
   onDragStart: (task: Task) => void;
   onDragEnd: () => void;
 }
 
-export default function TaskCard({ task, dragging, onDelete, onDragStart, onDragEnd }: Props) {
+export default function TaskCard({ task, dragging, onUpdate, onDelete, onDragStart, onDragEnd }: Props) {
   const { content, dueDate, priority, status } = task;
+  const [editing, setEditing] = useState(false);
   // 期限が今日より前で、「完了」以外なら期限切れ
   const overdue = dueDate !== null && dueDate < today() && status !== 'DONE';
+
+  // 編集中はドラッグできない
+  if (editing) {
+    return (
+      <li className="card editing" data-task-id={task.id}>
+        <EditTaskForm
+          task={task}
+          onSave={(update) => onUpdate(task.id, update)}
+          onClose={() => setEditing(false)}
+        />
+      </li>
+    );
+  }
 
   return (
     <li
@@ -48,6 +65,14 @@ export default function TaskCard({ task, dragging, onDelete, onDragStart, onDrag
           </small>
         )}
       </div>
+      <button
+        type="button"
+        className="edit"
+        aria-label={`「${content}」を編集`}
+        onClick={() => setEditing(true)}
+      >
+        編集
+      </button>
       <button
         type="button"
         className="delete"
