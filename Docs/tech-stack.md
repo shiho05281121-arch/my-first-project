@@ -26,7 +26,7 @@
 | 入力のチェック | Bean Validation | 必須項目などの確認を、サーバー側でも行える | - |
 | テーブルの変更管理 | Flyway | テーブルの構造を変えても、保存済みのデータを引き継げる | 自動作成の機能（ddl-auto）：構造を変えたときにデータが消えるおそれがある |
 | ビルド | Gradle 9.9.3（Gradle Wrapper、Groovyで記述） | 設定ファイル（build.gradle）が短く、読みやすい。Gradle Wrapperがあれば、Gradle本体を入れなくてよい | Maven：設定ファイル（pom.xml）がXMLで長くなる |
-| テスト | JUnit、Spring Boot Test（MockMvc） | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる | - |
+| テスト | JUnit、Spring Boot Test（MockMvc）、Testcontainers | 画面を使わずに、バックエンドの機能（B-01〜B-07）を確認できる。テスト専用のデータベースをDockerで起動するので、ふだんのデータに触れない | 開発用のデータベースでテストする：データを壊すおそれがある |
 
 ## データベース
 
@@ -44,7 +44,7 @@
 
 ## 使用しているバージョン
 
-バックエンドと画面の実装で決まったバージョンです（2026-12-13に確認。TypeScript関係は2026-12-14）。設定ファイルを変更してバージョンが変わったときは、この表も直します。
+バックエンドと画面の実装で決まったバージョンです（画面は2026-12-13、TypeScript関係は2026-12-14、バックエンドは2026-12-15に確認）。設定ファイルを変更してバージョンが変わったときは、この表も直します。
 
 ### 画面（フロントエンド）
 
@@ -63,14 +63,15 @@
 | 技術 | バージョン | 決めている場所 |
 | --- | --- | --- |
 | Java（Eclipse Temurin） | 21（開発した版は21.0.13.1） | `backend/build.gradle`（21を指定） |
-| Spring Boot | 4.0.10 | `backend/build.gradle` |
-| Spring Framework（Spring Web） | 7.0.11 | Spring Bootに合わせて自動で決まる |
-| Spring Data JPA | 4.0.9 | 同上 |
-| Hibernate ORM | 7.2.25 | 同上 |
-| Hibernate Validator（Bean Validation） | 9.0.3 | 同上 |
-| Flyway | 11.14.1 | 同上 |
+| Spring Boot | 4.2.0 | `backend/build.gradle` |
+| Spring Framework（Spring Web） | 7.1.0 | Spring Bootに合わせて自動で決まる |
+| Spring Data JPA | 4.2.0 | 同上 |
+| Hibernate ORM | 7.4.15 | 同上 |
+| Hibernate Validator（Bean Validation） | 9.1.6 | 同上 |
+| Flyway | 12.11.0 | 同上 |
 | PostgreSQL JDBCドライバー | 42.7.14 | 同上 |
-| JUnit | 6.0.3 | 同上 |
+| JUnit | 6.1.3 | 同上 |
+| Testcontainers | 2.0.5 | 同上 |
 | io.spring.dependency-management | 1.1.7 | `backend/build.gradle` |
 | Gradle（Gradle Wrapper） | 9.9.3 | `backend/gradle/wrapper/gradle-wrapper.properties` |
 
