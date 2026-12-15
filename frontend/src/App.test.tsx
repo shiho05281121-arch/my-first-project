@@ -25,7 +25,11 @@ function column(title: string) {
 }
 
 function sentBody(fetchMock: ReturnType<typeof stubServer>, call: number) {
-  return JSON.parse(fetchMock.mock.calls[call][1]!.body as string);
+  const body = fetchMock.mock.calls[call][1]?.body;
+  if (typeof body !== 'string') {
+    throw new Error('JSON の本文が送られていません');
+  }
+  return JSON.parse(body);
 }
 
 /** 読み込みが終わった画面を用意する。 */

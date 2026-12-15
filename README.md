@@ -87,8 +87,10 @@ docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d taskboard -f /tmp/test
 ### テスト
 
 ```
-.\gradlew.bat test
+.\gradlew.bat build
 ```
+
+コンパイラの警告と Error Prone（バグの元を見つける道具）の確認、自動テストをまとめて実行します。テストだけなら `.\gradlew.bat test` です。
 
 テストは、テスト専用のデータベース（PostgreSQL）を Docker で自動的に起動して行います（Testcontainers）。Docker Desktop を起動しておけば、`docker compose up` は不要で、ふだんのデータには触れません。
 
@@ -125,7 +127,11 @@ npm run dev
 
 ```
 npm test
+npm run lint
 ```
+
+- `npm test`：自動テストを実行します。
+- `npm run lint`：Oxlint で、間違いの元になる書き方がないか確認します。
 
 ### タスクの追加
 
@@ -150,6 +156,15 @@ Docs/ の要件定義書と関連文書を1ページにまとめた `Docs/requir
 ```
 node tools/build-requirements-html.js
 ```
+
+## 自動チェック
+
+プルリクエストを作ると、GitHub Actions が次を自動で実行します。
+
+| 名前 | 内容 |
+| --- | --- |
+| `pr-check` | ブランチ名、イシュー番号、`Closes #番号` の確認 |
+| `ci` | 画面の lint、テスト、ビルドと、バックエンドのビルド、テスト |
 
 ## 開発の進め方
 

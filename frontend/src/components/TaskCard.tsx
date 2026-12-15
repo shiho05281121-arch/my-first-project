@@ -41,6 +41,8 @@ export default function TaskCard({ task, dragging, onUpdate, onDelete, onDragSta
   }
 
   return (
+    // カードはマウスでつかんで動かす（キーボードでの移動は対象外。非機能要件を参照）
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <li
       className={dragging ? 'card dragging' : 'card'}
       data-task-id={task.id}

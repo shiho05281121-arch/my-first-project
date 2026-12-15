@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from 'react';
+import { toPriority } from '../toPriority.ts';
 import type { Priority, Task, TaskUpdate } from '../types.ts';
 
 interface Props {
@@ -31,13 +32,15 @@ export default function EditTaskForm({ task, onSave, onClose }: Props) {
   }
 
   return (
-    <form className="task-form" onSubmit={handleSubmit}>
+    <form className="task-form" onSubmit={(event) => void handleSubmit(event)}>
       <input
         type="text"
         value={content}
         onChange={(event) => setContent(event.target.value)}
         aria-label="タスクの内容"
         maxLength={200}
+        // 「編集」を押してすぐ入力できるように、わざとフォーカスを移す
+        // oxlint-disable-next-line jsx-a11y/no-autofocus
         autoFocus
       />
       <label>
@@ -46,7 +49,7 @@ export default function EditTaskForm({ task, onSave, onClose }: Props) {
       </label>
       <label>
         優先度
-        <select value={priority} onChange={(event) => setPriority(event.target.value as Priority)}>
+        <select value={priority} onChange={(event) => setPriority(toPriority(event.target.value))}>
           <option value="HIGH">高</option>
           <option value="MEDIUM">中</option>
           <option value="LOW">低</option>

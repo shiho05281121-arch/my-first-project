@@ -39,6 +39,9 @@
 
 | 項目 | 選定 | 選んだ理由 | 見送った案と理由 |
 | --- | --- | --- | --- |
+| 画面の静的チェック | Oxlint（型を使うチェックを含む） | Vite公式のReact+TypeScriptのひな型が採用している。速い | ESLint：TypeScriptの追加部品が、TypeScript 7に未対応 |
+| バックエンドの静的チェック | コンパイラの警告（`-Xlint`）、Error Prone | コンパイルのときに、バグの元になる書き方が分かる | 整形ツール：全ファイルが書き換わるので、今回は入れない |
+| 自動チェック | GitHub Actions | プルリクエストのたびに、lint、テスト、ビルドを実行できる | - |
 | 変更の管理 | Git、GitHub | スクールの課題で使っており、変更の履歴が残る | - |
 | 開発の道具 | Cursor（エディタ）、Claude Code（開発の支援） | スクールで使用している | - |
 | 動作確認 | Microsoft Edge、Mozilla Firefox | 手元で使えるため | - |
@@ -59,6 +62,7 @@
 | Vitest | 5.1.2 | `frontend/package.json`、`package-lock.json` |
 | React Testing Library（@testing-library/react、user-event、dom） | 16.3.3、14.6.15、10.4.2 | 同上 |
 | jsdom | 31.3.0 | 同上 |
+| Oxlint、oxlint-tsgolint | 1.98.0、7.0.2009 | 同上 |
 | Node.js | 26.15.0 | 指定なし（開発したパソコンの版） |
 | npm | 11.21.3 | 指定なし（開発したパソコンの版） |
 
@@ -77,6 +81,8 @@
 | JUnit | 6.1.3 | 同上 |
 | Testcontainers | 2.0.5 | 同上 |
 | io.spring.dependency-management | 1.1.7 | `backend/build.gradle` |
+| net.ltgt.errorprone（Gradleのプラグイン） | 5.2.0 | `backend/build.gradle` |
+| Error Prone | 2.54.0 | 同上 |
 | Gradle（Gradle Wrapper） | 9.9.3 | `backend/gradle/wrapper/gradle-wrapper.properties` |
 
 ### データベースと開発の道具

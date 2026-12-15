@@ -1,4 +1,5 @@
 import { useState, type SubmitEvent } from 'react';
+import { toPriority } from '../toPriority.ts';
 import type { NewTask, Priority, TaskStatus } from '../types.ts';
 
 interface Props {
@@ -32,7 +33,7 @@ export default function AddTaskForm({ status, onAdd }: Props) {
   }
 
   return (
-    <form className="task-form add-form" onSubmit={handleSubmit}>
+    <form className="task-form add-form" onSubmit={(event) => void handleSubmit(event)}>
       <input
         type="text"
         value={content}
@@ -47,7 +48,7 @@ export default function AddTaskForm({ status, onAdd }: Props) {
       </label>
       <label>
         優先度
-        <select value={priority} onChange={(event) => setPriority(event.target.value as Priority)}>
+        <select value={priority} onChange={(event) => setPriority(toPriority(event.target.value))}>
           <option value="HIGH">高</option>
           <option value="MEDIUM">中</option>
           <option value="LOW">低</option>
