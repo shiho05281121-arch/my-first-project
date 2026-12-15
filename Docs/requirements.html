@@ -88,9 +88,12 @@
 <p>画面からの要求を受けて、データを扱う機能です。APIのURLとデータの形式は<a href="../README.md">README</a>の「APIを試す」を参照してください。</p>
 <div class="table-wrap"><table><thead><tr><th>ID</th><th>機能</th><th>内容</th><th>関連する画面の機能</th></tr></thead><tbody><tr><td>B-01</td><td>タスク一覧の提供</td><td>保存してあるすべてのタスクを、列と順番が分かる形で返す</td><td>F-01、F-06</td></tr><tr><td>B-02</td><td>タスクの登録</td><td>内容、期限、優先度、列を受け取り、その列の一番下に保存する</td><td>F-02、F-08、F-09</td></tr><tr><td>B-03</td><td>タスクの更新</td><td>内容、期限、優先度の変更を受け取り、保存する</td><td>F-07、F-08、F-09</td></tr><tr><td>B-04</td><td>タスクの削除</td><td>指定されたタスクを削除する</td><td>F-03</td></tr><tr><td>B-05</td><td>タスクの移動と並び替え</td><td>移動先の列と位置を受け取り、並び順を保存する</td><td>F-04、F-05、F-10</td></tr><tr><td>B-06</td><td>データの永続化</td><td>タスクをサーバー側のデータベースに保存し、サーバーを再起動しても残す</td><td>F-06</td></tr><tr><td>B-07</td><td>受け取った内容の確認</td><td>画面から受け取った内容が決められた範囲か確認し、問題があれば受け付けない。確認する内容は下の表のとおり</td><td>F-02、F-07</td></tr></tbody></table></div>
 <h4 id="doc2-s3">受け取った内容の確認（B-07）</h4>
-<div class="table-wrap"><table><thead><tr><th>項目</th><th>確認する内容</th></tr></thead><tbody><tr><td>内容</td><td>必須。前後の空白を取り除いて、1〜200文字</td></tr><tr><td>期限</td><td>省略できる。実際にある日付（年-月-日）</td></tr><tr><td>優先度</td><td><code>HIGH</code>、<code>MEDIUM</code>、<code>LOW</code> のいずれか。登録のときに省略すると <code>MEDIUM</code>。編集のときは必須</td></tr><tr><td>列</td><td><code>TODO</code>、<code>IN_PROGRESS</code>、<code>DONE</code> のいずれか</td></tr><tr><td>移動先の位置</td><td>0以上の整数。列の枚数より大きいときは一番下に置く</td></tr><tr><td>タスクの番号</td><td>存在しない番号は404</td></tr></tbody></table></div>
-<p>問題があるときは400を返し、何も保存しません。</p>
-<p>ただし今は、列や優先度を数字で送った場合と、移動先の位置を小数で送った場合は、400にせず読み替えて受け付けます（画面からは、このような値は送りません）。</p>
+<p>画面から送られる値は、次のとおりです。サーバーは、これ以外の送り方でも、読み替えられる値は受け付けます（下の「読み替え」を参照）。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>確認する内容</th></tr></thead><tbody><tr><td>内容</td><td>必須。前後の空白を取り除いて、1〜200文字</td></tr><tr><td>期限</td><td>省略できる。実際にある日付（年-月-日）。2026-02-30のような日付は400</td></tr><tr><td>優先度</td><td><code>HIGH</code>、<code>MEDIUM</code>、<code>LOW</code> のいずれか。登録のときに省略すると <code>MEDIUM</code>。編集のときは必須</td></tr><tr><td>列</td><td><code>TODO</code>、<code>IN_PROGRESS</code>、<code>DONE</code> のいずれか</td></tr><tr><td>移動先の位置</td><td>0以上。列の枚数より大きいときは一番下に置く。負の数と、整数に収まらない大きさは400</td></tr><tr><td>タスクの番号</td><td>存在しない番号は404</td></tr></tbody></table></div>
+<p>問題があるときは400を返し、何も保存しません。英小文字（<code>done</code> など）や、決められた値以外は400です。</p>
+<h5 id="doc2-s4">読み替え</h5>
+<p>サーバーは、JSONの値の型が違っても、読み替えられるときは400にせず受け付けます（2026-12-15に確認）。画面からは、このような値は送りません。</p>
+<div class="table-wrap"><table><thead><tr><th>項目</th><th>受け付ける例</th></tr></thead><tbody><tr><td>列、優先度、並び替えの種類</td><td>数字（列は <code>0</code>〜<code>2</code> で、<code>TODO</code>、<code>IN_PROGRESS</code>、<code>DONE</code> の順）</td></tr><tr><td>移動先の位置</td><td>小数（<code>1.5</code>）、文字（<code>"1"</code>）</td></tr><tr><td>内容</td><td>数字（文字に読み替える）</td></tr><tr><td>期限</td><td>日時の形（<code>2026-12-31T00:00:00</code>）、数字（<code>20261231</code>）</td></tr></tbody></table></div>
 </section>
 <section class="doc" id="doc3">
 <h2 class="doc-title">ユースケースと操作フロー</h2>
