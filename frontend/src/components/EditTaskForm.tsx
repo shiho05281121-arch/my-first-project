@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type SubmitEvent } from 'react';
 import type { Priority, Task, TaskUpdate } from '../types.ts';
 
 interface Props {
@@ -15,7 +15,7 @@ export default function EditTaskForm({ task, onSave, onClose }: Props) {
   const [sending, setSending] = useState(false);
 
   // 「保存」ボタンと、入力欄で Enter キーを押したときの両方で呼ばれる
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     // 内容が空の場合は保存しない
     if (sending || content.trim() === '') {
@@ -42,7 +42,7 @@ export default function EditTaskForm({ task, onSave, onClose }: Props) {
       />
       <label>
         期限
-        <input type="date" value={dueDate} onChange={(event) => setDueDate(event.target.value)} />
+        <input type="date" max="9999-12-31" value={dueDate} onChange={(event) => setDueDate(event.target.value)} />
       </label>
       <label>
         優先度
