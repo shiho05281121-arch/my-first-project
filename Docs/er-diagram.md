@@ -2,7 +2,7 @@
 
 > [要件定義書](requirements.md)の一部です。保存する項目は[データベース設計](database-design.md)を参照。
 
-扱うデータは「タスク」だけです。「列」は3つに固定していて、タスクがどの列に入っているかを覚えます。バックエンドでは、タスクを区別するための番号（ID）が必要になります。
+扱うデータは「タスク」だけです。下の図の項目名は、データベースの列の名前です。「列」は3つに固定していて、タスクがどの列に入っているかを覚えます。バックエンドでは、タスクを区別するための番号（ID）が必要になります。
 
 ```mermaid
 erDiagram
@@ -13,10 +13,10 @@ erDiagram
     }
     TASK {
         int id PK "タスクを区別する番号（自動で付ける）"
-        string text "内容（必須）"
-        date due "期限（任意）"
-        string priority "優先度（高・中・低。初期値は中）"
-        string column_name FK "属する列"
+        string content "内容（必須。200文字まで）"
+        date due_date "期限（任意）"
+        string priority "優先度（HIGH・MEDIUM・LOW。初期値はMEDIUM）"
+        string status FK "属する列（TODO・IN_PROGRESS・DONE）"
         int position "列の中での順番"
     }
 ```
