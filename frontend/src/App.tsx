@@ -8,7 +8,7 @@ export default function App() {
 
   function confirmAndRemove(task: Task) {
     if (window.confirm(`このタスクを削除しますか？\n\n${task.content}`)) {
-      removeTask(task.id);
+      void removeTask(task.id);
     }
   }
 
@@ -20,12 +20,12 @@ export default function App() {
           <p className="error" role="alert">{errorMessage}</p>
         )}
         {loadState === 'loading' && (
-          <p className="loading" role="status">読み込み中です…</p>
+          <output className="loading">読み込み中です…</output>
         )}
       </header>
       {/* 読み込み中と読み込み失敗のときは、中の入力欄とボタンをすべて使えなくする */}
       <fieldset className="board-area" disabled={loadState !== 'ready'}>
-        <Board tasks={tasks} onAdd={addTask} onUpdate={saveTask} onDelete={confirmAndRemove} onMove={move} onSort={sort} />
+        <Board tasks={tasks} onAdd={addTask} onUpdate={saveTask} onDelete={confirmAndRemove} onMove={(id, status, position) => void move(id, status, position)} onSort={(status, by) => void sort(status, by)} />
       </fieldset>
     </>
   );
