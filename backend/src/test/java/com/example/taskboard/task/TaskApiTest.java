@@ -295,6 +295,60 @@ class TaskApiTest {
 				() -> insert("あ".repeat(201), null, "LOW", "TODO", 0));
 	}
 
+	// 型の違う値は読み替えずに、400にする（機能一覧のB-07）
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"{\"content\": \"追加\", \"status\": 0}",
+			"{\"content\": \"追加\", \"status\": \"TODO\", \"priority\": 0}",
+			"{\"content\": 123, \"status\": \"TODO\"}",
+			"{\"content\": \"追加\", \"status\": \"TODO\", \"dueDate\": \"2026-12-31T00:00:00\"}",
+			"{\"content\": \"追加\", \"status\": \"TODO\", \"dueDate\": 20261231}",
+			"{\"content\": \"追加\", \"status\": \"TODO\", \"dueDate\": [2026, 12, 31]}" })
+	void 登録で型の違う値は読み替えずに400になる(String json) throws Exception {
+		postTask(json).andExpect(status().isBadRequest());
+
+		assertEquals(0, countTasks());
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"{\"status\": 0, \"position\": 0}",
+			"{\"status\": \"DONE\", \"position\": 1.5}",
+			"{\"status\": \"DONE\", \"position\": \"1\"}",
+			"{\"status\": \"DONE\", \"position\": true}" })
+	void 移動で型の違う値は読み替えずに400になる(String json) throws Exception {
+		long id = insert("あ", null, "MEDIUM", "TODO", 0);
+
+		mockMvc.perform(put("/api/tasks/{id}/position", id).contentType(MediaType.APPLICATION_JSON).content(json))
+				.andExpect(status().isBadRequest());
+
+		assertBoard("TODO:あ:0");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"{\"status\": \"TODO\", \"by\": 0}",
+			"{\"status\": 0, \"by\": \"DUE_DATE\"}" })
+	void 並び替えで型の違う値は読み替えずに400になる(String json) throws Exception {
+		mockMvc.perform(post("/api/tasks/sort").contentType(MediaType.APPLICATION_JSON).content(json))
+				.andExpect(status().isBadRequest());
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = {
+			"{\"content\": \"後\", \"priority\": 0}",
+			"{\"content\": 123, \"priority\": \"LOW\"}",
+			"{\"content\": \"後\", \"priority\": \"LOW\", \"dueDate\": \"2026-12-31T00:00:00\"}",
+			"{\"content\": \"後\", \"priority\": \"LOW\", \"dueDate\": 20261231}" })
+	void 編集で型の違う値は読み替えずに400になる(String json) throws Exception {
+		long id = insert("前", null, "LOW", "TODO", 0);
+
+		update(id, json).andExpect(status().isBadRequest());
+
+		mockMvc.perform(get("/api/tasks/{id}", id))
+				.andExpect(jsonPath("$.content").value("前"));
+	}
+
 	private ResultActions update(long id, String json) throws Exception {
 		return mockMvc.perform(put("/api/tasks/{id}", id).contentType(MediaType.APPLICATION_JSON).content(json));
 	}

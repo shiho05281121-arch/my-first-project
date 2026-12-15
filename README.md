@@ -51,6 +51,8 @@ cd backend
 
 ログの最後に `Started TaskboardApplication` と出れば動いています（止めるときは Ctrl + C）。8080番はAPI専用なので、ブラウザで http://localhost:8080 を開くと404のエラーが出ますが、正常です。画面は次の「画面の起動方法」で開きます。
 
+決まったポート（8080番と5173番）でまとめて起動したいときは、リポジトリの一番上のフォルダで `node tools/start-server.js backend` と `node tools/start-server.js frontend` を実行します（使われているポートがあれば、止めてから起動します）。
+
 ### APIを試す
 
 テストデータを入れます（データベースを起動し、一度バックエンドを起動してテーブルを作った後で、リポジトリの一番上のフォルダで実行）。
@@ -82,7 +84,7 @@ docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d taskboard -f /tmp/test
 | `priority` | `HIGH`（高）、`MEDIUM`（中）、`LOW`（低）。省略すると `MEDIUM` |
 | `status` | 列（必須）。`TODO`（やること）、`IN_PROGRESS`（作業中）、`DONE`（完了） |
 
-成功すると201と登録したタスクが返り、内容に問題があると400になって保存されません。
+成功すると201と登録したタスクが返り、内容に問題があると400になって保存されません。値は決められた型で送ります（たとえば、`status` や `priority` を数字にしたり、`dueDate` を日時の形にしたりすると400になります）。
 
 編集、削除、移動、並び替えには次のAPIを使います。ない番号を指定すると404、内容に問題があると400になります。
 
