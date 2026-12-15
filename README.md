@@ -179,6 +179,10 @@ node tools/build-requirements-html.js
 | `pr-check` | ブランチ名、イシュー番号、`Closes #番号` の確認 |
 | `ci` | 画面の lint、テスト、ビルドと、バックエンドのビルド、テスト |
 
+## 品質レビュー
+
+品質チェックの観点（バックエンド、画面、テスト、文書と実装の一致、CI、版）は、Claude Code のスキル `quality-review`（`.claude/skills/quality-review/SKILL.md`）にまとめています。「品質チェックして」と頼むと、この観点で確認します。
+
 ## 開発の進め方
 
 `main` には直接プッシュできません。次の順番で進めます。
