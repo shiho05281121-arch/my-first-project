@@ -1,6 +1,7 @@
 package com.example.taskboard.task;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -12,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
+import com.example.taskboard.TestcontainersConfiguration;
 import com.jayway.jsonpath.JsonPath;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -21,16 +23,18 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Import;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
-import org.springframework.transaction.annotation.Transactional;
 
-// @Transactional により、テストで行ったデータの削除と追加は終了後にすべて元に戻る
+// テスト専用のデータベースを使う。テストに @Transactional は付けない
+// （付けると、アプリ側の保存漏れがあってもテストが成功してしまうため）
 @SpringBootTest
 @AutoConfigureMockMvc
-@Transactional
+@Import(TestcontainersConfiguration.class)
 class TaskApiTest {
 
 	@Autowired
@@ -94,7 +98,9 @@ class TaskApiTest {
 		jdbc.update("DELETE FROM tasks WHERE id = ?", id);
 
 		mockMvc.perform(get("/api/tasks/{id}", id))
-				.andExpect(status().isNotFound());
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.status").value(404))
+				.andExpect(jsonPath("$.detail").value("タスクが見つかりません（id=" + id + "）"));
 	}
 
 	private ResultActions postTask(String json) throws Exception {
@@ -281,6 +287,12 @@ class TaskApiTest {
 	void 並び替えの内容に問題があると400になる() throws Exception {
 		sort("TODO", "UNKNOWN").andExpect(status().isBadRequest());
 		sort("UNKNOWN", "PRIORITY").andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void データベースも200文字を超える内容を受け付けない() {
+		assertThrows(DataIntegrityViolationException.class,
+				() -> insert("あ".repeat(201), null, "LOW", "TODO", 0));
 	}
 
 	private ResultActions update(long id, String json) throws Exception {

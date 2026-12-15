@@ -90,7 +90,7 @@ docker compose exec db sh -c 'psql -U "$POSTGRES_USER" -d taskboard -f /tmp/test
 .\gradlew.bat test
 ```
 
-テストではサーバーを起動するので、先にデータベースを起動しておきます。
+テストは、テスト専用のデータベース（PostgreSQL）を Docker で自動的に起動して行います（Testcontainers）。Docker Desktop を起動しておけば、`docker compose up` は不要で、ふだんのデータには触れません。
 
 ### うまく動かないとき
 
